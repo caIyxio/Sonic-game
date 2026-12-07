@@ -49,7 +49,7 @@ struct LaunchSequenceView: View {
             let levels: [CGFloat] = [0.2, 0.4, 0.6, 0.8, 1.0]
 
             for (index, level) in levels.enumerated() {
-                DispatchQueue.main.asyncAfter(deadline: .now() + Double(index + 1) * 0.1) {
+                DispatchQueue.main.asyncAfter(deadline: .now() + Double(index + 1) * 0.06) {
                     backgroundOpacity = level
                     logoOpacity = level
                     tintStrength = level
