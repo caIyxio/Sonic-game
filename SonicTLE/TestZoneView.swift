@@ -51,7 +51,7 @@ struct TestZoneView: View {
         }
         // Atlas rows are irregularly spaced vertically; these coordinates follow the labels in the supplied sheet.
         idleFrames = frames((0..<4).map { ($0 * 49, 0) })
-        walkFrames = frames((0..<10).map { ($0 * 49, 66) })
+        walkFrames = frames((0..<10).map { ($0 * 49, 132) })
         runFrames = frames((10..<18).map { ($0 * 49, 198) })
         peeloutFrames = frames((0..<4).map { ($0 * 49, 264) })
         jumpFrames = frames((4..<20).map { ($0 * 49, 264) })
@@ -206,7 +206,7 @@ struct TestZoneView: View {
             }
         }
 
-        let animationName = jumpHeight > 0 ? "jump" : (isRolling ? "roll" : (abs(horizontalSpeed) > 8.5 ? "peelout" : (abs(horizontalSpeed) > 3.0 ? "run" : (abs(horizontalSpeed) > 0.2 ? "walk" : "idle"))))
+        let animationName = jumpHeight > 0 ? "jump" : (isRolling ? "roll" : (abs(horizontalSpeed) > 2.8 ? "run" : (abs(horizontalSpeed) > 0.2 ? "walk" : "idle")))
         if animationName != previousAnimation {
             previousAnimation = animationName
             animationTick = 0
