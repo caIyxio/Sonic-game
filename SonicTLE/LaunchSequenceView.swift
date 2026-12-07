@@ -6,7 +6,7 @@ struct LaunchSequenceView: View {
     @State private var segaPlayer: AVAudioPlayer?
     @State private var titlePlayer: AVAudioPlayer?
 
-    private let genesisBlue = Color(red: 5 / 255, green: 20 / 255, blue: 65 / 255)
+    private let genesisBlue = Color(red: 0.02, green: 0.08, blue: 0.25)
 
     var body: some View {
         GeometryReader { geometry in
