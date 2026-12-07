@@ -65,6 +65,11 @@ struct LaunchSequenceView: View {
                         .resizable()
                         .scaledToFit()
                         .frame(width: geometry.size.width * 0.5)
+                        .colorMultiply(Color(
+                            red: tintStrength,
+                            green: tintStrength,
+                            blue: 1
+                        ))
                         .opacity(teamCodexOpacity)
                 }
             }
@@ -133,6 +138,7 @@ struct LaunchSequenceView: View {
             DispatchQueue.main.asyncAfter(deadline: .now() + Double(index + 1) * 0.06) {
                 whiteBackgroundOpacity = level
                 teamCodexOpacity = level
+                tintStrength = level
 
                 if index == levels.count - 1 {
                     DispatchQueue.main.asyncAfter(deadline: .now() + 2.0) {
