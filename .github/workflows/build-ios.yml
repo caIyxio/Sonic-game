@@ -45,6 +45,9 @@ jobs:
       - name: Package IPA
         run: |
           APP="build/SonicTLE.xcarchive/Products/Applications/SonicTLE.app"
+          cp images/Sega.png "$APP/Sega.png"
+          cp Sounds/sega.mp3 "$APP/sega.mp3"
+          cp Sounds/Title.mp3 "$APP/Title.mp3"
           test -f "$APP/Sega.png"
           test -f "$APP/sega.mp3"
           test -f "$APP/Title.mp3"
