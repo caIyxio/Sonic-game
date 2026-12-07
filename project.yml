@@ -9,9 +9,6 @@ targets:
     platform: iOS
     sources:
       - path: SonicTLE
-    resources:
-      - path: images
-      - path: Sounds
     settings:
       base:
         PRODUCT_BUNDLE_IDENTIFIER: com.caIyxio.sonictle
