@@ -1,0 +1,27 @@
+name: SonicTLE
+options:
+  bundleIdPrefix: com.caIyxio
+  deploymentTarget:
+    iOS: "16.0"
+targets:
+  SonicTLE:
+    type: application
+    platform: iOS
+    sources:
+      - path: SonicTLE
+    resources:
+      - path: images/Sega.png
+      - path: Sounds/sega.mp3
+      - path: Sounds/Title.mp3
+    settings:
+      base:
+        PRODUCT_BUNDLE_IDENTIFIER: com.caIyxio.sonictle
+        PRODUCT_NAME: SonicTLE
+        INFOPLIST_KEY_CFBundleDisplayName: Sonic TLE
+        INFOPLIST_KEY_UILaunchScreen_Generation: YES
+        INFOPLIST_KEY_UIUserInterfaceStyle: Dark
+        INFOPLIST_KEY_UIStatusBarHidden: YES
+        GENERATE_INFOPLIST_FILE: YES
+        SWIFT_VERSION: 5.0
+        TARGETED_DEVICE_FAMILY: "1,2"
+        IPHONEOS_DEPLOYMENT_TARGET: "16.0"
