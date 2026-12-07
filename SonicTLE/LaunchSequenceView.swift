@@ -9,6 +9,7 @@ struct LaunchSequenceView: View {
     @State private var teamCodexOpacity: CGFloat = 0
     @State private var segaPlayer: AVAudioPlayer?
     @State private var titlePlayer: AVAudioPlayer?
+    @State private var showTestZone = false
 
     private let genesisBlue = Color(red: 0.015, green: 0.035, blue: 0.20)
 
@@ -29,6 +30,9 @@ struct LaunchSequenceView: View {
     var body: some View {
         GeometryReader { geometry in
             ZStack {
+                if showTestZone {
+                    TestZoneView()
+                } else {
                 Color.black
                 genesisBlue.opacity(backgroundOpacity)
 
@@ -74,6 +78,7 @@ struct LaunchSequenceView: View {
                     blue: 1
                 ))
                 .opacity(teamCodexOpacity)
+                }
             }
             .frame(width: geometry.size.width, height: geometry.size.height)
             .ignoresSafeArea()
@@ -163,6 +168,7 @@ struct LaunchSequenceView: View {
         }
 
         DispatchQueue.main.asyncAfter(deadline: .now() + 1.5) {
+            showTestZone = true
             guard let url = Bundle.main.url(forResource: "Title", withExtension: "mp3"),
                   let player = try? AVAudioPlayer(contentsOf: url) else {
                 return

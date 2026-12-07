@@ -8,6 +8,7 @@ on:
     paths:
       - "SonicTLE/**"
       - "images/**"
+      - "images/game/sprites/characters/xml/sonic.xml"
       - "Sounds/sega.mp3"
       - "Sounds/Title.mp3"
       - "project.yml"
@@ -47,10 +48,14 @@ jobs:
           APP="build/SonicTLE.xcarchive/Products/Applications/SonicTLE.app"
           cp images/Sega.png "$APP/Sega.png"
           cp images/TeamCodexIntro.PNG "$APP/TeamCodexIntro.PNG"
+          cp images/game/sprites/characters/images/Sonic.png "$APP/Sonic.png"
+          cp images/game/sprites/characters/xml/sonic.xml "$APP/sonic.xml"
           cp Sounds/sega.mp3 "$APP/sega.mp3"
           cp Sounds/Title.mp3 "$APP/Title.mp3"
           test -f "$APP/Sega.png"
           test -f "$APP/TeamCodexIntro.PNG"
+          test -f "$APP/Sonic.png"
+          test -f "$APP/sonic.xml"
           test -f "$APP/sega.mp3"
           test -f "$APP/Title.mp3"
           mkdir -p build/Payload
