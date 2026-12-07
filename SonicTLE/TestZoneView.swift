@@ -25,8 +25,7 @@ struct TestZoneView: View {
     private var currentFrames: [UIImage] {
         if jumpHeight > 0 { return jumpFrames }
         if isRolling { return rollFrames }
-        if abs(horizontalSpeed) > 8.5 { return peeloutFrames }
-        if abs(horizontalSpeed) > 3.0 { return runFrames }
+        if abs(horizontalSpeed) > 2.8 { return runFrames }
         if abs(horizontalSpeed) > 0.2 { return walkFrames }
         return idleFrames
     }
@@ -34,8 +33,7 @@ struct TestZoneView: View {
     private var currentFPS: Int {
         if jumpHeight > 0 { return 12 }
         if isRolling { return 18 }
-        if abs(horizontalSpeed) > 8.5 { return 20 }
-        if abs(horizontalSpeed) > 3.0 { return 16 }
+        if abs(horizontalSpeed) > 2.8 { return 16 }
         if abs(horizontalSpeed) > 0.2 { return 12 }
         return 1
     }
@@ -51,12 +49,14 @@ struct TestZoneView: View {
                 return Self.removingGreenKey(from: cropped)
             }
         }
-        idleFrames = frames([(0, 24), (49, 24), (98, 24), (147, 24)])
-        walkFrames = frames((0..<10).map { ($0 * 49, 91) })
-        runFrames = frames((10..<18).map { (($0 + 0) * 49, 141) })
-        peeloutFrames = frames((0..<4).map { ($0 * 49, 239) })
-        jumpFrames = frames((5..<17).map { ($0 * 49, 239) })
-        rollFrames = frames((0..<16).map { ($0 * 49, 408) })
+        // Atlas rows are irregularly spaced vertically; these coordinates follow the labels in the supplied sheet.
+        idleFrames = frames((0..<4).map { ($0 * 49, 0) })
+        walkFrames = frames((0..<10).map { ($0 * 49, 66) })
+        runFrames = frames((10..<18).map { ($0 * 49, 198) })
+        peeloutFrames = frames((0..<4).map { ($0 * 49, 264) })
+        jumpFrames = frames((4..<20).map { ($0 * 49, 264) })
+        // Rolling uses the curled-ball jump frames, not the dedicated SpinDash row.
+        rollFrames = frames((4..<20).map { ($0 * 49, 264) })
     }
 
     var body: some View {
