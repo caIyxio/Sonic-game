@@ -25,8 +25,8 @@ struct LaunchSequenceView: View {
 
                 if let segaImage {
                     VStack(spacing: 8) {
-                        Text("NOT AFFILIATED WITH:")
-                            .font(.system(size: geometry.size.width * 0.014, weight: .semibold, design: .rounded))
+                        Text("NOT AFFILIATED WITH")
+                            .font(.system(size: geometry.size.width * 0.014, weight: .bold))
                             .tracking(1.2)
                             .foregroundColor(.white)
                             .colorMultiply(Color(
