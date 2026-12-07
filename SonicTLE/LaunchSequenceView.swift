@@ -157,7 +157,7 @@ struct LaunchSequenceView: View {
 
         for (index, level) in levels.enumerated() {
             DispatchQueue.main.asyncAfter(deadline: .now() + Double(index + 1) * 0.1) {
-                whiteBackgroundOpacity = level
+                teamCodexOpacity = level
                 teamCodexBlueStrength = level
             }
         }
