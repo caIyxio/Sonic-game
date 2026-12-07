@@ -3,31 +3,46 @@ import AVFoundation
 
 struct LaunchSequenceView: View {
     @State private var logoVisible = false
+    @State private var backgroundVisible = false
+    @State private var tintStrength: CGFloat = 0
     @State private var segaPlayer: AVAudioPlayer?
     @State private var titlePlayer: AVAudioPlayer?
 
-    private let genesisBlue = Color(red: 0.02, green: 0.08, blue: 0.25)
+    private let genesisBlue = Color(red: 0.015, green: 0.035, blue: 0.20)
+
+    private var segaImage: UIImage? {
+        guard let url = Bundle.main.url(forResource: "Sega", withExtension: "png") else {
+            return nil
+        }
+        return UIImage(contentsOfFile: url.path)
+    }
 
     var body: some View {
         GeometryReader { geometry in
             ZStack {
                 Color.black
-                genesisBlue
-                    .opacity(logoVisible ? 1 : 0)
+                genesisBlue.opacity(backgroundVisible ? 1 : 0)
 
-                Image("Sega")
-                    .resizable()
-                    .scaledToFit()
-                    .frame(
-                        maxWidth: geometry.size.width * 0.82,
-                        maxHeight: geometry.size.height * 0.42
-                    )
-                    .shadow(color: Color.blue.opacity(logoVisible ? 0.95 : 0), radius: 9)
-                    .shadow(color: Color.cyan.opacity(logoVisible ? 0.65 : 0), radius: 24)
-                    .opacity(logoVisible ? 1 : 0)
+                if let segaImage {
+                    Image(uiImage: segaImage)
+                        .resizable()
+                        .scaledToFit()
+                        .frame(
+                            maxWidth: geometry.size.width * 0.82,
+                            maxHeight: geometry.size.height * 0.42
+                        )
+                        // Mega Drive-style palette fade: blue remains while
+                        // red and green return, then the full-colour logo appears.
+                        .colorMultiply(Color(
+                            red: tintStrength,
+                            green: tintStrength,
+                            blue: 1
+                        ))
+                        .opacity(logoVisible ? 1 : 0)
+                }
             }
-            .ignoresSafeArea()
             .frame(width: geometry.size.width, height: geometry.size.height)
+            .ignoresSafeArea()
         }
         .ignoresSafeArea()
         .background(Color.black)
@@ -36,8 +51,12 @@ struct LaunchSequenceView: View {
 
     private func beginLaunchSequence() {
         DispatchQueue.main.asyncAfter(deadline: .now() + 3.0) {
+            backgroundVisible = true
+            logoVisible = true
+            tintStrength = 0
+
             withAnimation(.easeInOut(duration: 0.3)) {
-                logoVisible = true
+                tintStrength = 1
             }
 
             DispatchQueue.main.asyncAfter(deadline: .now() + 0.3) {
@@ -57,15 +76,16 @@ struct LaunchSequenceView: View {
         player.prepareToPlay()
         player.play()
 
-        let delayAfterSound = player.duration + 2.0
-        DispatchQueue.main.asyncAfter(deadline: .now() + delayAfterSound) {
+        DispatchQueue.main.asyncAfter(deadline: .now() + player.duration + 2.0) {
             fadeToBlackAndPlayTitle()
         }
     }
 
     private func fadeToBlackAndPlayTitle() {
         withAnimation(.easeInOut(duration: 0.3)) {
+            tintStrength = 0
             logoVisible = false
+            backgroundVisible = false
         }
 
         DispatchQueue.main.asyncAfter(deadline: .now() + 1.3) {
