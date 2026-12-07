@@ -65,13 +65,13 @@ struct TestZoneView: View {
         let path = Bundle.main.path(forResource: "Sonic", ofType: "png")
         let atlas = path.flatMap { UIImage(contentsOfFile: $0) }
 
-        func frames(_ boxes: [(Int, Int, Int, Int)]) -> [UIImage] {
+        func cellFrames(rowY: Int, columns: [Int], height: Int = 45) -> [UIImage] {
             guard let cg = atlas?.cgImage else { return [] }
-            return boxes.compactMap { x, y, width, height in
-                let rect = CGRect(x: x, y: y, width: width, height: height)
+            return columns.compactMap { column in
+                let rect = CGRect(x: column * 49, y: rowY, width: 49, height: height)
                 guard let cropped = cg.cropping(to: rect) else { return nil }
                 let keyed = Self.removingGreenKey(from: cropped)
-                return Self.pixelCanvas(for: keyed, sourceWidth: width, sourceHeight: height)
+                return Self.pixelCanvas(for: keyed, sourceWidth: 49, sourceHeight: height)
             }
         }
 
@@ -85,39 +85,20 @@ struct TestZoneView: View {
             }
         }
 
-        // Pixel bounds are taken from connected sprite pixels in the uploaded atlas,
-        // not from assumed 49px-wide cells. Coordinates use the original 1226x2466 PNG.
-        idleFrames = frames([
-            (9,22,28,39)
-        ])
-        // Walk is the row explicitly labelled "Walk" in the atlas (y=92),
-        // not the Jog row immediately below it (y=153).
-        walkFrames = frames([
-            (14,92,28,40), (63,92,28,40), (112,92,28,40),
-            (161,92,28,40), (210,93,28,39), (259,92,28,40),
-            (308,92,28,40), (357,93,28,39), (406,93,28,39),
-            (455,92,28,40), (504,92,29,40)
-        ])
-        runFrames = frames([
-            (448,151,37,37), (500,151,34,37), (550,152,31,38),
-            (600,152,25,41), (649,152,24,41), (693,152,35,40),
-            (741,152,36,37)
-        ])
-        peeloutFrames = frames([
-            (6,221,34,36), (56,221,31,37), (108,222,28,36), (155,222,32,36)
-        ])
-        jumpFrames = frames([
-            (203,222,33,36), (252,221,32,37), (305,221,28,37),
-            (354,222,28,36), (400,222,31,36), (448,222,32,36),
-            (499,223,31,35), (548,222,31,36), (597,222,31,36),
-            (648,222,29,36), (696,223,30,35), (744,222,31,36),
-            (793,222,31,36), (843,222,30,36),
-            (890,223,34,35), (938,226,37,32)
-        ])
-        crouchFrames = frames([
-            (993,96,24,36), (1045,100,24,32), (1093,101,28,31),
-            (1141,106,29,26), (1189,96,24,36)
-        ])
+        // All coordinates are 49px atlas columns, checked against the labels in Sonic.png.
+        // Rows are cropped below their label bands so text can never enter a sprite.
+        idleFrames = cellFrames(rowY: 15, columns: Array(0..<17), height: 49)
+        walkFrames = cellFrames(rowY: 85, columns: Array(0..<12))
+        // The actual Run strip begins at column 10 of the row labelled Run.
+        runFrames = cellFrames(rowY: 220, columns: Array(10..<18))
+        // Peelout is its own four-frame strip, separate from the Run and Dash rows.
+        peeloutFrames = cellFrames(rowY: 280, columns: Array(0..<4))
+        // The Jump strip alternates spin-effect orbs and curled Sonic poses.
+        // Use only the eight Sonic poses, not the decorative blue orb cells.
+        jumpFrames = cellFrames(rowY: 280, columns: [6, 7, 10, 11, 14, 15, 18, 19])
+        // Crouch is on the Walk row, at the far-right end of the sheet.
+        crouchFrames = cellFrames(rowY: 85, columns: Array(20..<25))
+        // Keep the previously approved roll crop unchanged.
         rollFrames = rawRollFrames()
     }
 
@@ -252,6 +233,7 @@ struct TestZoneView: View {
 
         if !airborne {
             if isRolling {
+                // Rolling cannot accelerate; it only loses speed through roll friction.
                 if horizontalInput != 0 && horizontalInput * horizontalSpeed < 0 {
                     horizontalSpeed = Self.moveToward(horizontalSpeed, 0, by: Physics.rollDeceleration)
                 } else {
@@ -262,19 +244,25 @@ struct TestZoneView: View {
                     horizontalSpeed = 0
                 }
             } else if horizontalInput == 0 {
-                // Intentional control tweak: normal running stops immediately on neutral,
-                // rather than retaining the classic game's short friction coast.
-                horizontalSpeed = 0
+                // Genesis ground friction: coast down smoothly instead of snapping to zero.
+                horizontalSpeed = Self.moveToward(horizontalSpeed, 0, by: Physics.groundFriction)
             } else if horizontalSpeed != 0 && horizontalInput * horizontalSpeed < 0 {
-                horizontalSpeed = Self.moveToward(horizontalSpeed, 0, by: Physics.groundDeceleration)
-            } else {
+                let nextSpeed = horizontalSpeed + (horizontalInput > 0 ? Physics.groundDeceleration : -Physics.groundDeceleration)
+                if horizontalSpeed > 0 && nextSpeed <= 0 {
+                    horizontalSpeed = -Physics.groundAcceleration
+                } else if horizontalSpeed < 0 && nextSpeed >= 0 {
+                    horizontalSpeed = Physics.groundAcceleration
+                } else {
+                    horizontalSpeed = nextSpeed
+                }
+            } else if abs(horizontalSpeed) < Physics.topSpeed {
                 horizontalSpeed += horizontalInput * Physics.groundAcceleration
                 horizontalSpeed = max(-Physics.topSpeed, min(Physics.topSpeed, horizontalSpeed))
             }
         } else {
             if !rollJumpLocked && horizontalInput != 0 {
                 horizontalSpeed += horizontalInput * Physics.airAcceleration
-                horizontalSpeed = max(-Physics.topSpeed, min(Physics.topSpeed, horizontalSpeed))
+                horizontalSpeed = max(-Physics.rollSpeedCap, min(Physics.rollSpeedCap, horizontalSpeed))
             }
             if !jumpPressed && verticalSpeed > Physics.jumpReleaseCap {
                 verticalSpeed = Physics.jumpReleaseCap
@@ -285,7 +273,6 @@ struct TestZoneView: View {
                 jumpHeight = 0
                 verticalSpeed = 0
                 rollJumpLocked = false
-                horizontalSpeed = 0
             }
         }
 
@@ -353,7 +340,11 @@ struct TestZoneView: View {
             let red = Int(pixels[offset])
             let green = Int(pixels[offset + 1])
             let blue = Int(pixels[offset + 2])
-            if green > 65 && green > red * 13 / 10 && green > blue * 12 / 10 {
+            let isAtlasGreen =
+                (red == 0 && green == 138 && blue == 0) ||
+                (red == 0 && green == 170 && blue == 0) ||
+                (red == 0 && green == 240 && blue == 0)
+            if isAtlasGreen {
                 pixels[offset] = 0
                 pixels[offset + 1] = 0
                 pixels[offset + 2] = 0
