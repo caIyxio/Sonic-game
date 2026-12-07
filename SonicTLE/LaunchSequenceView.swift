@@ -5,7 +5,7 @@ struct LaunchSequenceView: View {
     @State private var logoOpacity: CGFloat = 0
     @State private var backgroundOpacity: CGFloat = 0
     @State private var tintStrength: CGFloat = 0
-    @State private var teamCodexOpacity: CGFloat = 0
+    @State private var teamCodexBlueStrength: CGFloat = 0
     @State private var whiteBackgroundOpacity: CGFloat = 0
     @State private var segaPlayer: AVAudioPlayer?
     @State private var titlePlayer: AVAudioPlayer?
@@ -68,9 +68,8 @@ struct LaunchSequenceView: View {
                         .colorMultiply(Color(
                             red: 0,
                             green: 0,
-                            blue: 1
+                            blue: teamCodexBlueStrength
                         ))
-                        .opacity(teamCodexOpacity)
                 }
             }
             .frame(width: geometry.size.width, height: geometry.size.height)
@@ -139,8 +138,7 @@ struct LaunchSequenceView: View {
         for (index, level) in levels.enumerated() {
             DispatchQueue.main.asyncAfter(deadline: .now() + Double(index + 1) * 0.06) {
                 whiteBackgroundOpacity = level
-                teamCodexOpacity = level
-                tintStrength = level
+                teamCodexBlueStrength = level
 
                 if index == levels.count - 1 {
                     DispatchQueue.main.asyncAfter(deadline: .now() + 6.0) {
@@ -157,8 +155,7 @@ struct LaunchSequenceView: View {
         for (index, level) in levels.enumerated() {
             DispatchQueue.main.asyncAfter(deadline: .now() + Double(index + 1) * 0.1) {
                 whiteBackgroundOpacity = level
-                teamCodexOpacity = level
-                tintStrength = level
+                teamCodexBlueStrength = level
             }
         }
 
