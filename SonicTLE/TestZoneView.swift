@@ -88,21 +88,19 @@ struct TestZoneView: View {
             }
         }
 
-        // All coordinates are 49px atlas columns, checked against the labels in Sonic.png.
-        // Rows are cropped below their label bands so text can never enter a sprite.
-        idleFrames = cellFrames(rowY: 15, columns: Array(0..<17), height: 49)
-        walkFrames = cellFrames(rowY: 85, columns: Array(0..<12))
-        // The actual Run strip begins at column 10 of the row labelled Run.
-        runFrames = cellFrames(rowY: 220, columns: Array(10..<18))
-        // Dash is the actual top-speed strip, separate from normal Run and Peelout.
-        dashFrames = cellFrames(rowY: 220, columns: Array(18..<24))
-        // Peelout is its own four-frame strip, separate from the Run and Dash rows.
-        peeloutFrames = cellFrames(rowY: 280, columns: Array(0..<4), height: 40)
-        // The Jump strip alternates spin-effect orbs and curled Sonic poses.
-        // Use only the eight Sonic poses, not the decorative blue orb cells.
-        jumpFrames = cellFrames(rowY: 280, columns: [6, 7, 10, 11, 14, 15, 18, 19], height: 40)
-        // Crouch is on the Walk row, at the far-right end of the sheet.
-        crouchFrames = cellFrames(rowY: 85, columns: Array(20..<25))
+        // Pixel coordinates verified against the labelled strips in the uploaded 1226x2466 Sonic.png.
+        // Idle is a single frame; Bored 1 and Bored 2 are separate animations, not idle.
+        idleFrames = cellFrames(rowY: 15, columns: [0], height: 49)
+        // Walk is the strip labelled Walk, before the separate Air Walk section.
+        walkFrames = cellFrames(rowY: 140, columns: Array(0..<12), height: 49)
+        // Run and Dash share a row but have distinct labelled column ranges.
+        runFrames = cellFrames(rowY: 210, columns: Array(10..<18), height: 49)
+        dashFrames = cellFrames(rowY: 210, columns: Array(18..<23), height: 49)
+        // Peelout and Jump share a row; Jump alternates blue effect orbs with Sonic poses.
+        peeloutFrames = cellFrames(rowY: 270, columns: Array(0..<4), height: 49)
+        jumpFrames = cellFrames(rowY: 270, columns: [6, 7, 10, 11, 14, 15, 18, 19], height: 49)
+        // Crouch occupies the far-right five cells of the Look Up row.
+        crouchFrames = cellFrames(rowY: 90, columns: Array(20..<25), height: 49)
         // Keep the previously approved roll crop unchanged.
         rollFrames = rawRollFrames()
     }
