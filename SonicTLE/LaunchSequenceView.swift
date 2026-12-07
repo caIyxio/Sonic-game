@@ -82,7 +82,7 @@ struct LaunchSequenceView: View {
     }
 
     private func beginLaunchSequence() {
-        DispatchQueue.main.asyncAfter(deadline: .now() + 3.0) {
+        DispatchQueue.main.asyncAfter(deadline: .now() + 5.0) {
             let levels: [CGFloat] = [0.2, 0.4, 0.6, 0.8, 1.0]
 
             for (index, level) in levels.enumerated() {
@@ -110,7 +110,7 @@ struct LaunchSequenceView: View {
         player.prepareToPlay()
         player.play()
 
-        DispatchQueue.main.asyncAfter(deadline: .now() + player.duration + 2.0) {
+        DispatchQueue.main.asyncAfter(deadline: .now() + player.duration + 4.0) {
             fadeOutSegaAndShowTeamCodex()
         }
     }
@@ -125,7 +125,9 @@ struct LaunchSequenceView: View {
                 tintStrength = level
 
                 if index == levels.count - 1 {
-                    beginTeamCodexIntro()
+                    DispatchQueue.main.asyncAfter(deadline: .now() + 2.0) {
+                        beginTeamCodexIntro()
+                    }
                 }
             }
         }
@@ -141,7 +143,7 @@ struct LaunchSequenceView: View {
                 tintStrength = level
 
                 if index == levels.count - 1 {
-                    DispatchQueue.main.asyncAfter(deadline: .now() + 2.0) {
+                    DispatchQueue.main.asyncAfter(deadline: .now() + 6.0) {
                         fadeOutTeamCodexAndPlayTitle()
                     }
                 }
@@ -160,7 +162,7 @@ struct LaunchSequenceView: View {
             }
         }
 
-        DispatchQueue.main.asyncAfter(deadline: .now() + 1.5) {
+        DispatchQueue.main.asyncAfter(deadline: .now() + 2.5) {
             guard let url = Bundle.main.url(forResource: "Title", withExtension: "mp3"),
                   let player = try? AVAudioPlayer(contentsOf: url) else {
                 return
