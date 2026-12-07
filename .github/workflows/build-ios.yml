@@ -1,0 +1,54 @@
+name: Build Sonic TLE IPA
+
+on:
+  workflow_dispatch:
+  push:
+    branches:
+      - main
+    paths:
+      - "SonicTLE/**"
+      - "images/**"
+      - "Sounds/sega.mp3"
+      - "Sounds/Title.mp3"
+      - "project.yml"
+      - ".github/workflows/build-ios.yml"
+
+jobs:
+  build:
+    runs-on: macos-15
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Install XcodeGen
+        run: brew install xcodegen
+
+      - name: Generate Xcode project
+        run: xcodegen generate
+
+      - name: Build unsigned iOS archive
+        run: |
+          xcodebuild \
+            -project SonicTLE.xcodeproj \
+            -scheme SonicTLE \
+            -configuration Release \
+            -sdk iphoneos \
+            -destination 'generic/platform=iOS' \
+            -archivePath build/SonicTLE.xcarchive \
+            CODE_SIGNING_ALLOWED=NO \
+            archive
+
+      - name: Package IPA
+        run: |
+          mkdir -p build/Payload
+          cp -R build/SonicTLE.xcarchive/Products/Applications/SonicTLE.app build/Payload/
+          cd build
+          /usr/bin/zip -r Sonic-TLE-unsigned.ipa Payload
+
+      - name: Upload IPA
+        uses: actions/upload-artifact@v4
+        with:
+          name: Sonic-TLE-unsigned-IPA
+          path: build/Sonic-TLE-unsigned.ipa
+          if-no-files-found: error
+          retention-days: 14
