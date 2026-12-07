@@ -75,7 +75,6 @@ struct LaunchSequenceView: View {
             }
 
             titlePlayer = player
-            player.numberOfLoops = -1
             player.prepareToPlay()
             player.play()
         }
