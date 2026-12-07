@@ -92,10 +92,10 @@ struct TestZoneView: View {
         // The actual Run strip begins at column 10 of the row labelled Run.
         runFrames = cellFrames(rowY: 220, columns: Array(10..<18))
         // Peelout is its own four-frame strip, separate from the Run and Dash rows.
-        peeloutFrames = cellFrames(rowY: 280, columns: Array(0..<4))
+        peeloutFrames = cellFrames(rowY: 280, columns: Array(0..<4), height: 40)
         // The Jump strip alternates spin-effect orbs and curled Sonic poses.
         // Use only the eight Sonic poses, not the decorative blue orb cells.
-        jumpFrames = cellFrames(rowY: 280, columns: [6, 7, 10, 11, 14, 15, 18, 19])
+        jumpFrames = cellFrames(rowY: 280, columns: [6, 7, 10, 11, 14, 15, 18, 19], height: 40)
         // Crouch is on the Walk row, at the far-right end of the sheet.
         crouchFrames = cellFrames(rowY: 85, columns: Array(20..<25))
         // Keep the previously approved roll crop unchanged.
@@ -249,9 +249,9 @@ struct TestZoneView: View {
             } else if horizontalSpeed != 0 && horizontalInput * horizontalSpeed < 0 {
                 let nextSpeed = horizontalSpeed + (horizontalInput > 0 ? Physics.groundDeceleration : -Physics.groundDeceleration)
                 if horizontalSpeed > 0 && nextSpeed <= 0 {
-                    horizontalSpeed = -Physics.groundAcceleration
+                    horizontalSpeed = -Physics.groundDeceleration
                 } else if horizontalSpeed < 0 && nextSpeed >= 0 {
-                    horizontalSpeed = Physics.groundAcceleration
+                    horizontalSpeed = Physics.groundDeceleration
                 } else {
                     horizontalSpeed = nextSpeed
                 }
