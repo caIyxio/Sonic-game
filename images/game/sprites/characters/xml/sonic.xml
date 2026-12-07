@@ -12,16 +12,16 @@
     <frame id="idle_02" x="49" y="0" width="49" height="49" />
     <frame id="idle_03" x="98" y="0" width="49" height="49" />
     <frame id="idle_04" x="147" y="0" width="49" height="49" />
-    <frame id="walk_01" x="0" y="66" width="49" height="49" />
-    <frame id="walk_02" x="49" y="66" width="49" height="49" />
-    <frame id="walk_03" x="98" y="66" width="49" height="49" />
-    <frame id="walk_04" x="147" y="66" width="49" height="49" />
-    <frame id="walk_05" x="196" y="66" width="49" height="49" />
-    <frame id="walk_06" x="245" y="66" width="49" height="49" />
-    <frame id="walk_07" x="294" y="66" width="49" height="49" />
-    <frame id="walk_08" x="343" y="66" width="49" height="49" />
-    <frame id="walk_09" x="392" y="66" width="49" height="49" />
-    <frame id="walk_10" x="441" y="66" width="49" height="49" />
+    <frame id="walk_01" x="0" y="132" width="49" height="49" />
+    <frame id="walk_02" x="49" y="132" width="49" height="49" />
+    <frame id="walk_03" x="98" y="132" width="49" height="49" />
+    <frame id="walk_04" x="147" y="132" width="49" height="49" />
+    <frame id="walk_05" x="196" y="132" width="49" height="49" />
+    <frame id="walk_06" x="245" y="132" width="49" height="49" />
+    <frame id="walk_07" x="294" y="132" width="49" height="49" />
+    <frame id="walk_08" x="343" y="132" width="49" height="49" />
+    <frame id="walk_09" x="392" y="132" width="49" height="49" />
+    <frame id="walk_10" x="441" y="132" width="49" height="49" />
     <frame id="run_01" x="490" y="198" width="49" height="49" />
     <frame id="run_02" x="539" y="198" width="49" height="49" />
     <frame id="run_03" x="588" y="198" width="49" height="49" />
