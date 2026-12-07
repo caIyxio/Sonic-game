@@ -31,8 +31,7 @@ struct LaunchSequenceView: View {
                             maxWidth: geometry.size.width * 0.82,
                             maxHeight: geometry.size.height * 0.42
                         )
-                        // Mega Drive-style palette fade: blue remains while
-                        // red and green return, then the full-colour logo appears.
+                        // Red and green return after blue during the palette fade.
                         .colorMultiply(Color(
                             red: tintStrength,
                             green: tintStrength,
@@ -82,10 +81,16 @@ struct LaunchSequenceView: View {
     }
 
     private func fadeToBlackAndPlayTitle() {
-        withAnimation(.easeInOut(duration: 0.3)) {
+        // Fade red and green first, leaving a distinctly blue image briefly.
+        withAnimation(.easeInOut(duration: 0.2)) {
             tintStrength = 0
-            logoVisible = false
-            backgroundVisible = false
+        }
+
+        DispatchQueue.main.asyncAfter(deadline: .now() + 0.2) {
+            withAnimation(.easeInOut(duration: 0.1)) {
+                logoVisible = false
+                backgroundVisible = false
+            }
         }
 
         DispatchQueue.main.asyncAfter(deadline: .now() + 1.3) {
