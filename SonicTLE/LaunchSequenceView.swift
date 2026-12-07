@@ -6,7 +6,7 @@ struct LaunchSequenceView: View {
     @State private var backgroundOpacity: CGFloat = 0
     @State private var tintStrength: CGFloat = 0
     @State private var teamCodexBlueStrength: CGFloat = 0
-    @State private var whiteBackgroundOpacity: CGFloat = 0
+    @State private var teamCodexOpacity: CGFloat = 0
     @State private var segaPlayer: AVAudioPlayer?
     @State private var titlePlayer: AVAudioPlayer?
 
@@ -57,20 +57,23 @@ struct LaunchSequenceView: View {
                     .opacity(logoOpacity)
                 }
 
-                Color.white
-                    .opacity(whiteBackgroundOpacity)
+                ZStack {
+                    Color.white
 
-                if let teamCodexImage {
-                    Image(uiImage: teamCodexImage)
-                        .resizable()
-                        .scaledToFit()
-                        .frame(width: geometry.size.width * 0.5)
-                        .colorMultiply(Color(
-                            red: 0,
-                            green: 0,
-                            blue: teamCodexBlueStrength
-                        ))
+                    if let teamCodexImage {
+                        Image(uiImage: teamCodexImage)
+                            .resizable()
+                            .scaledToFit()
+                            .frame(width: geometry.size.width * 0.5)
+                    }
                 }
+                .frame(width: geometry.size.width, height: geometry.size.height)
+                .colorMultiply(Color(
+                    red: teamCodexBlueStrength,
+                    green: teamCodexBlueStrength,
+                    blue: 1
+                ))
+                .opacity(teamCodexOpacity)
             }
             .frame(width: geometry.size.width, height: geometry.size.height)
             .ignoresSafeArea()
@@ -137,7 +140,7 @@ struct LaunchSequenceView: View {
 
         for (index, level) in levels.enumerated() {
             DispatchQueue.main.asyncAfter(deadline: .now() + Double(index + 1) * 0.06) {
-                whiteBackgroundOpacity = level
+                teamCodexOpacity = level
                 teamCodexBlueStrength = level
 
                 if index == levels.count - 1 {
