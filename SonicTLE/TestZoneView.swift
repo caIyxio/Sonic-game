@@ -41,7 +41,23 @@ struct TestZoneView: View {
     init() {
         let path = Bundle.main.path(forResource: "Sonic", ofType: "png")
         let atlas = path.flatMap { UIImage(contentsOfFile: $0) }
-        func frames(_ positions: [(Int, Int)]) -> [UIImage] {
+        func normalizedFrames(_ boxes: [(Int, Int, Int, Int)]) -> [UIImage] {
+            guard let cg = atlas?.cgImage else { return [] }
+            return boxes.compactMap { x, y, width, height in
+                let rect = CGRect(x: x, y: y, width: width, height: height)
+                guard let cropped = cg.cropping(to: rect) else { return nil }
+                let keyed = Self.removingGreenKey(from: cropped)
+                let canvasSize = CGSize(width: 49, height: 49)
+                UIGraphicsBeginImageContextWithOptions(canvasSize, false, 1)
+                let drawX = (49 - CGFloat(width)) / 2
+                let drawY = 49 - CGFloat(height)
+                keyed.draw(in: CGRect(x: drawX, y: drawY, width: CGFloat(width), height: CGFloat(height)))
+                let normalized = UIGraphicsGetImageFromCurrentImageContext()
+                UIGraphicsEndImageContext()
+                return normalized
+            }
+        }
+        func rawFrames(_ positions: [(Int, Int)]) -> [UIImage] {
             guard let cg = atlas?.cgImage else { return [] }
             return positions.compactMap { x, y in
                 let rect = CGRect(x: x, y: y, width: 49, height: 49)
@@ -49,14 +65,32 @@ struct TestZoneView: View {
                 return Self.removingGreenKey(from: cropped)
             }
         }
-        // Atlas rows are irregularly spaced vertically; these coordinates follow the labels in the supplied sheet.
-        idleFrames = frames((0..<4).map { ($0 * 49, 0) })
-        walkFrames = frames((0..<10).map { ($0 * 49, 132) })
-        runFrames = frames((10..<18).map { ($0 * 49, 198) })
-        peeloutFrames = frames((0..<4).map { ($0 * 49, 264) })
-        jumpFrames = frames((4..<20).map { ($0 * 49, 264) })
-        // Rolling uses the curled-ball jump frames, not the dedicated SpinDash row.
-        rollFrames = frames((4..<20).map { ($0 * 49, 264) })
+
+        // Tight sprite bounds detected from the supplied atlas, then normalized to a shared
+        // 49x49 canvas with a bottom-center anchor. This keeps the crop independent of screen position.
+        idleFrames = normalizedFrames([
+            (9,22,28,39), (58,22,28,39), (108,22,28,39), (157,22,29,39)
+        ])
+        walkFrames = normalizedFrames([
+            (14,92,28,40), (63,92,28,40), (112,92,28,40), (161,92,28,40),
+            (210,93,28,39), (259,92,28,40), (308,91,28,41), (357,93,28,39),
+            (406,93,28,39), (455,92,28,40)
+        ])
+        runFrames = normalizedFrames([
+            (400,153,35,37), (448,151,37,37), (500,151,34,37), (550,152,31,38),
+            (600,152,25,41), (649,152,24,41), (693,152,35,40), (741,152,36,37)
+        ])
+        peeloutFrames = normalizedFrames([
+            (6,221,34,36), (56,221,31,37), (108,222,28,36), (155,222,32,36)
+        ])
+        jumpFrames = normalizedFrames([
+            (203,222,33,36), (252,221,32,37), (305,221,28,37), (354,222,28,36),
+            (400,222,31,36), (448,222,32,36), (499,223,31,35), (548,222,31,36),
+            (597,222,31,36), (648,222,29,36), (696,223,30,35), (744,222,31,36),
+            (793,222,31,36), (843,222,30,36)
+        ])
+        // Preserve the existing in-game rolling crop exactly; only its screen position is independent.
+        rollFrames = rawFrames((4..<20).map { ($0 * 49, 264) })
     }
 
     var body: some View {
@@ -91,7 +125,7 @@ struct TestZoneView: View {
                         .interpolation(.none)
                         .frame(width: isRolling ? 82 : 88, height: isRolling ? 82 : 88)
                         .scaleEffect(x: horizontalSpeed < -0.15 ? -1 : 1, y: 1)
-                        .position(x: size.width * 0.42, y: groundY - (isRolling ? 19 : 27) - jumpHeight)
+                        .position(x: size.width * 0.42, y: groundY - (isRolling ? 19 : 22) - jumpHeight)
                 } else {
                     Text("Sonic.png not found")
                         .foregroundColor(.white)
