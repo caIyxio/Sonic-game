@@ -9,10 +9,12 @@ targets:
     platform: iOS
     sources:
       - path: SonicTLE
-    resources:
       - path: images/Sega.png
+        buildPhase: resources
       - path: Sounds/sega.mp3
+        buildPhase: resources
       - path: Sounds/Title.mp3
+        buildPhase: resources
     settings:
       base:
         PRODUCT_BUNDLE_IDENTIFIER: com.caIyxio.sonictle
