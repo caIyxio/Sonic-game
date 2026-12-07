@@ -24,16 +24,28 @@ struct LaunchSequenceView: View {
                 genesisBlue.opacity(backgroundOpacity)
 
                 if let segaImage {
-                    Image(uiImage: segaImage)
-                        .resizable()
-                        .scaledToFit()
-                        .frame(width: geometry.size.width * 0.25)
-                        .colorMultiply(Color(
-                            red: tintStrength,
-                            green: tintStrength,
-                            blue: 1
-                        ))
-                        .opacity(logoOpacity)
+                    VStack(spacing: 8) {
+                        Text("NOT AFFILIATED WITH:")
+                            .font(.system(size: geometry.size.width * 0.014, weight: .semibold, design: .rounded))
+                            .tracking(1.2)
+                            .foregroundColor(.white)
+                            .colorMultiply(Color(
+                                red: tintStrength,
+                                green: tintStrength,
+                                blue: 1
+                            ))
+
+                        Image(uiImage: segaImage)
+                            .resizable()
+                            .scaledToFit()
+                            .frame(width: geometry.size.width * 0.25)
+                            .colorMultiply(Color(
+                                red: tintStrength,
+                                green: tintStrength,
+                                blue: 1
+                            ))
+                    }
+                    .opacity(logoOpacity)
                 }
             }
             .frame(width: geometry.size.width, height: geometry.size.height)
