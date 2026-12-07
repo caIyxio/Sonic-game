@@ -27,7 +27,7 @@ struct LaunchSequenceView: View {
                     Image(uiImage: segaImage)
                         .resizable()
                         .scaledToFit()
-                        .frame(width: geometry.size.width * 0.15)
+                        .frame(width: geometry.size.width * 0.25)
                         // Red and green return after blue during the palette fade.
                         .colorMultiply(Color(
                             red: tintStrength,
@@ -79,18 +79,18 @@ struct LaunchSequenceView: View {
 
     private func fadeToBlackAndPlayTitle() {
         // Fade red and green first, leaving a distinctly blue image briefly.
-        withAnimation(.easeInOut(duration: 0.2)) {
+        withAnimation(.easeInOut(duration: 0.5)) {
             tintStrength = 0
         }
 
-        DispatchQueue.main.asyncAfter(deadline: .now() + 0.2) {
-            withAnimation(.easeInOut(duration: 0.1)) {
+        DispatchQueue.main.asyncAfter(deadline: .now() + 0.5) {
+            withAnimation(.easeInOut(duration: 0.3)) {
                 logoVisible = false
                 backgroundVisible = false
             }
         }
 
-        DispatchQueue.main.asyncAfter(deadline: .now() + 1.3) {
+        DispatchQueue.main.asyncAfter(deadline: .now() + 1.8) {
             guard let url = Bundle.main.url(forResource: "Title", withExtension: "mp3"),
                   let player = try? AVAudioPlayer(contentsOf: url) else {
                 return
