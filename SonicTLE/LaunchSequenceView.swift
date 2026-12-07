@@ -82,7 +82,7 @@ struct LaunchSequenceView: View {
     }
 
     private func beginLaunchSequence() {
-        DispatchQueue.main.asyncAfter(deadline: .now() + 5.0) {
+        DispatchQueue.main.asyncAfter(deadline: .now() + 3.0) {
             let levels: [CGFloat] = [0.2, 0.4, 0.6, 0.8, 1.0]
 
             for (index, level) in levels.enumerated() {
@@ -162,7 +162,7 @@ struct LaunchSequenceView: View {
             }
         }
 
-        DispatchQueue.main.asyncAfter(deadline: .now() + 2.5) {
+        DispatchQueue.main.asyncAfter(deadline: .now() + 1.5) {
             guard let url = Bundle.main.url(forResource: "Title", withExtension: "mp3"),
                   let player = try? AVAudioPlayer(contentsOf: url) else {
                 return
