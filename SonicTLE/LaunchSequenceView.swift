@@ -27,10 +27,7 @@ struct LaunchSequenceView: View {
                     Image(uiImage: segaImage)
                         .resizable()
                         .scaledToFit()
-                        .frame(
-                            maxWidth: geometry.size.width * 0.82,
-                            maxHeight: geometry.size.height * 0.42
-                        )
+                        .frame(width: geometry.size.width * 0.15)
                         // Red and green return after blue during the palette fade.
                         .colorMultiply(Color(
                             red: tintStrength,
