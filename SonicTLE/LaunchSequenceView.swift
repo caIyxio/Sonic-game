@@ -46,16 +46,18 @@ struct LaunchSequenceView: View {
 
     private func beginLaunchSequence() {
         DispatchQueue.main.asyncAfter(deadline: .now() + 3.0) {
-            backgroundOpacity = 1
-            logoOpacity = 1
-            tintStrength = 0
+            let levels: [CGFloat] = [0.2, 0.4, 0.6, 0.8, 1.0]
 
-            withAnimation(.easeInOut(duration: 0.3)) {
-                tintStrength = 1
-            }
+            for (index, level) in levels.enumerated() {
+                DispatchQueue.main.asyncAfter(deadline: .now() + Double(index + 1) * 0.1) {
+                    backgroundOpacity = level
+                    logoOpacity = level
+                    tintStrength = level
 
-            DispatchQueue.main.asyncAfter(deadline: .now() + 0.3) {
-                playSegaSound()
+                    if index == levels.count - 1 {
+                        playSegaSound()
+                    }
+                }
             }
         }
     }
@@ -77,18 +79,17 @@ struct LaunchSequenceView: View {
     }
 
     private func fadeToBlackAndPlayTitle() {
-        // A stepped palette fade gives the transition a more authentic 16-bit feel.
         let levels: [CGFloat] = [0.8, 0.6, 0.4, 0.2, 0.0]
 
         for (index, level) in levels.enumerated() {
-            DispatchQueue.main.asyncAfter(deadline: .now() + Double(index + 1) * 0.16) {
+            DispatchQueue.main.asyncAfter(deadline: .now() + Double(index + 1) * 0.1) {
                 backgroundOpacity = level
                 logoOpacity = level
                 tintStrength = level
             }
         }
 
-        DispatchQueue.main.asyncAfter(deadline: .now() + 1.8) {
+        DispatchQueue.main.asyncAfter(deadline: .now() + 1.5) {
             guard let url = Bundle.main.url(forResource: "Title", withExtension: "mp3"),
                   let player = try? AVAudioPlayer(contentsOf: url) else {
                 return
