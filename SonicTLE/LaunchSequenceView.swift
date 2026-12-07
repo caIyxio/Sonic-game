@@ -66,8 +66,8 @@ struct LaunchSequenceView: View {
                         .scaledToFit()
                         .frame(width: geometry.size.width * 0.5)
                         .colorMultiply(Color(
-                            red: tintStrength,
-                            green: tintStrength,
+                            red: 0,
+                            green: 0,
                             blue: 1
                         ))
                         .opacity(teamCodexOpacity)
