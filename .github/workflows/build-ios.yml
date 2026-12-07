@@ -40,8 +40,12 @@ jobs:
 
       - name: Package IPA
         run: |
+          APP="build/SonicTLE.xcarchive/Products/Applications/SonicTLE.app"
+          test -f "$APP/Sega.png"
+          test -f "$APP/sega.mp3"
+          test -f "$APP/Title.mp3"
           mkdir -p build/Payload
-          cp -R build/SonicTLE.xcarchive/Products/Applications/SonicTLE.app build/Payload/
+          cp -R "$APP" build/Payload/
           cd build
           /usr/bin/zip -r Sonic-TLE-unsigned.ipa Payload
 
