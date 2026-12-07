@@ -78,8 +78,9 @@ struct LaunchSequenceView: View {
     }
 
     private func fadeToBlackAndPlayTitle() {
-        // Fade the complete logo screen to black together.
+        // Keep the Genesis-style blue-channel fade while the whole screen fades to black.
         withAnimation(.easeInOut(duration: 0.8)) {
+            tintStrength = 0
             logoVisible = false
             backgroundVisible = false
         }
