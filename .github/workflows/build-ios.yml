@@ -13,9 +13,13 @@ on:
       - "project.yml"
       - ".github/workflows/build-ios.yml"
 
+concurrency:
+  group: sonic-tle-ios-${{ github.ref }}
+  cancel-in-progress: true
+
 jobs:
   build:
-    runs-on: macos-15
+    runs-on: macos-15-intel
     steps:
       - name: Checkout
         uses: actions/checkout@v4
