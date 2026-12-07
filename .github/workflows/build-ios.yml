@@ -1,4 +1,4 @@
-name: Build Sonic TLE IPA
+name: Build Sonic TLE IPA (iOS)
 
 on:
   workflow_dispatch:
