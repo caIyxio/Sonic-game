@@ -78,16 +78,10 @@ struct LaunchSequenceView: View {
     }
 
     private func fadeToBlackAndPlayTitle() {
-        // Fade red and green first, leaving a distinctly blue image briefly.
-        withAnimation(.easeInOut(duration: 0.5)) {
-            tintStrength = 0
-        }
-
-        DispatchQueue.main.asyncAfter(deadline: .now() + 0.5) {
-            withAnimation(.easeInOut(duration: 0.3)) {
-                logoVisible = false
-                backgroundVisible = false
-            }
+        // Fade the complete logo screen to black together.
+        withAnimation(.easeInOut(duration: 0.8)) {
+            logoVisible = false
+            backgroundVisible = false
         }
 
         DispatchQueue.main.asyncAfter(deadline: .now() + 1.8) {
