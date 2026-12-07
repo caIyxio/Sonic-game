@@ -11,27 +11,32 @@ struct TestZoneView: View {
     @State private var jumpPressed = false
     @State private var animationTick = 0
     @State private var frameClock = 0
+    @State private var previousAnimation = "idle"
 
     private let timer = Timer.publish(every: 1.0 / 60.0, on: .main, in: .common).autoconnect()
     private let idleFrames: [UIImage]
     private let walkFrames: [UIImage]
     private let runFrames: [UIImage]
     private let jumpFrames: [UIImage]
+    private let rollFrames: [UIImage]
+    private let peeloutFrames: [UIImage]
 
     private var isRolling: Bool { joystick.height > 0.32 }
     private var currentFrames: [UIImage] {
         if jumpHeight > 0 { return jumpFrames }
-        if isRolling { return [jumpFrames.first ?? idleFrames[0]] }
-        if abs(horizontalSpeed) > 4.2 { return runFrames }
-        if abs(horizontalSpeed) > 0.25 { return walkFrames }
+        if isRolling { return rollFrames }
+        if abs(horizontalSpeed) > 8.5 { return peeloutFrames }
+        if abs(horizontalSpeed) > 3.0 { return runFrames }
+        if abs(horizontalSpeed) > 0.2 { return walkFrames }
         return idleFrames
     }
 
     private var currentFPS: Int {
         if jumpHeight > 0 { return 12 }
-        if isRolling { return 1 }
-        if abs(horizontalSpeed) > 4.2 { return 16 }
-        if abs(horizontalSpeed) > 0.25 { return 12 }
+        if isRolling { return 18 }
+        if abs(horizontalSpeed) > 8.5 { return 20 }
+        if abs(horizontalSpeed) > 3.0 { return 16 }
+        if abs(horizontalSpeed) > 0.2 { return 12 }
         return 1
     }
 
@@ -46,10 +51,12 @@ struct TestZoneView: View {
                 return Self.removingGreenKey(from: cropped)
             }
         }
-        idleFrames = frames([(0, 13)])
-        walkFrames = frames((0..<12).map { ($0 * 49, 141) })
-        runFrames = frames((10..<20).map { ($0 * 49, 209) })
-        jumpFrames = frames((4..<18).map { ($0 * 49, 269) })
+        idleFrames = frames([(0, 24), (49, 24), (98, 24), (147, 24)])
+        walkFrames = frames((0..<10).map { ($0 * 49, 91) })
+        runFrames = frames((10..<18).map { (($0 + 0) * 49, 141) })
+        peeloutFrames = frames((0..<4).map { ($0 * 49, 239) })
+        jumpFrames = frames((5..<17).map { ($0 * 49, 239) })
+        rollFrames = frames((0..<16).map { ($0 * 49, 408) })
     }
 
     var body: some View {
@@ -82,9 +89,9 @@ struct TestZoneView: View {
                     Image(uiImage: sprite)
                         .resizable()
                         .interpolation(.none)
-                        .frame(width: 98, height: 98)
+                        .frame(width: isRolling ? 82 : 88, height: isRolling ? 82 : 88)
                         .scaleEffect(x: horizontalSpeed < -0.15 ? -1 : 1, y: 1)
-                        .position(x: size.width * 0.42, y: groundY - 27 - jumpHeight)
+                        .position(x: size.width * 0.42, y: groundY - (isRolling ? 19 : 27) - jumpHeight)
                 } else {
                     Text("Sonic.png not found")
                         .foregroundColor(.white)
@@ -175,11 +182,19 @@ struct TestZoneView: View {
     }
 
     private func updateGame() {
-        horizontalSpeed += joystick.width * 0.34
-        if abs(joystick.width) < 0.08 {
-            horizontalSpeed *= 0.94
+        let acceleration: CGFloat = isRolling ? 0.12 : 0.18
+        if abs(joystick.width) > 0.08 {
+            horizontalSpeed += joystick.width * acceleration
+        } else {
+            horizontalSpeed *= 0.985
         }
-        horizontalSpeed = max(-7.5, min(7.5, horizontalSpeed))
+        let topSpeed: CGFloat = isRolling ? 13.5 : 12.0
+        horizontalSpeed = max(-topSpeed, min(topSpeed, horizontalSpeed))
+
+        if isRolling && jumpHeight > 0 {
+            jumpHeight = 0
+            verticalSpeed = 0
+        }
         worldPosition += horizontalSpeed
 
         if jumpHeight > 0 || verticalSpeed > 0 {
@@ -191,6 +206,12 @@ struct TestZoneView: View {
             }
         }
 
+        let animationName = jumpHeight > 0 ? "jump" : (isRolling ? "roll" : (abs(horizontalSpeed) > 8.5 ? "peelout" : (abs(horizontalSpeed) > 3.0 ? "run" : (abs(horizontalSpeed) > 0.2 ? "walk" : "idle"))))
+        if animationName != previousAnimation {
+            previousAnimation = animationName
+            animationTick = 0
+            frameClock = 0
+        }
         frameClock += 1
         let interval = max(1, 60 / max(1, currentFPS))
         if frameClock >= interval {
