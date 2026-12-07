@@ -9,88 +9,112 @@ struct TestZoneView: View {
     @State private var jumpHeight: CGFloat = 0
     @State private var verticalSpeed: CGFloat = 0
     @State private var jumpPressed = false
+    @State private var rollJumpLocked = false
     @State private var animationTick = 0
     @State private var frameClock = 0
     @State private var previousAnimation = "idle"
+
+    private enum Physics {
+        // Sonic 1-style Genesis constants, in pixels per frame at 60 Hz.
+        static let groundAcceleration: CGFloat = 12.0 / 256.0
+        static let groundDeceleration: CGFloat = 128.0 / 256.0
+        static let groundFriction: CGFloat = 12.0 / 256.0
+        static let topSpeed: CGFloat = 6.0
+        static let airAcceleration: CGFloat = 24.0 / 256.0
+        static let jumpForce: CGFloat = 6.5
+        static let gravity: CGFloat = 56.0 / 256.0
+        static let jumpReleaseCap: CGFloat = 4.0
+        static let rollFriction: CGFloat = 6.0 / 256.0
+        static let rollDeceleration: CGFloat = 32.0 / 256.0
+        static let rollThreshold: CGFloat = 0.5
+        static let rollSpeedCap: CGFloat = 16.0
+    }
 
     private let timer = Timer.publish(every: 1.0 / 60.0, on: .main, in: .common).autoconnect()
     private let idleFrames: [UIImage]
     private let walkFrames: [UIImage]
     private let runFrames: [UIImage]
-    private let jumpFrames: [UIImage]
-    private let rollFrames: [UIImage]
     private let peeloutFrames: [UIImage]
+    private let jumpFrames: [UIImage]
+    private let crouchFrames: [UIImage]
+    private let rollFrames: [UIImage]
 
-    private var isRolling: Bool { joystick.height > 0.32 }
+    private var isDownHeld: Bool { joystick.height > 0.32 && jumpHeight <= 0 }
+    private var isRolling: Bool { isDownHeld && abs(horizontalSpeed) >= Physics.rollThreshold }
+    private var isCrouching: Bool { isDownHeld && !isRolling }
+
     private var currentFrames: [UIImage] {
         if jumpHeight > 0 { return jumpFrames }
         if isRolling { return rollFrames }
+        if isCrouching { return crouchFrames }
         if abs(horizontalSpeed) > 2.8 { return runFrames }
-        if abs(horizontalSpeed) > 0.2 { return walkFrames }
+        if abs(horizontalSpeed) > 0.15 { return walkFrames }
         return idleFrames
     }
 
     private var currentFPS: Int {
         if jumpHeight > 0 { return 12 }
         if isRolling { return 18 }
+        if isCrouching { return 7 }
         if abs(horizontalSpeed) > 2.8 { return 16 }
-        if abs(horizontalSpeed) > 0.2 { return 12 }
+        if abs(horizontalSpeed) > 0.15 { return 12 }
         return 1
     }
 
     init() {
         let path = Bundle.main.path(forResource: "Sonic", ofType: "png")
         let atlas = path.flatMap { UIImage(contentsOfFile: $0) }
-        func normalizedFrames(_ boxes: [(Int, Int, Int, Int)]) -> [UIImage] {
+
+        func frames(_ boxes: [(Int, Int, Int, Int)]) -> [UIImage] {
             guard let cg = atlas?.cgImage else { return [] }
             return boxes.compactMap { x, y, width, height in
                 let rect = CGRect(x: x, y: y, width: width, height: height)
                 guard let cropped = cg.cropping(to: rect) else { return nil }
                 let keyed = Self.removingGreenKey(from: cropped)
-                let canvasSize = CGSize(width: 49, height: 49)
-                UIGraphicsBeginImageContextWithOptions(canvasSize, false, 1)
-                let drawX = (49 - CGFloat(width)) / 2
-                let drawY = 49 - CGFloat(height)
-                keyed.draw(in: CGRect(x: drawX, y: drawY, width: CGFloat(width), height: CGFloat(height)))
-                let normalized = UIGraphicsGetImageFromCurrentImageContext()
-                UIGraphicsEndImageContext()
-                return normalized
+                return Self.pixelCanvas(for: keyed, sourceWidth: width, sourceHeight: height)
             }
         }
-        func rawFrames(_ positions: [(Int, Int)]) -> [UIImage] {
+
+        func rawRollFrames() -> [UIImage] {
             guard let cg = atlas?.cgImage else { return [] }
-            return positions.compactMap { x, y in
-                let rect = CGRect(x: x, y: y, width: 49, height: 49)
+            // Preserve the already-approved in-game roll sequence exactly.
+            return (4..<20).compactMap { index in
+                let rect = CGRect(x: index * 49, y: 264, width: 49, height: 49)
                 guard let cropped = cg.cropping(to: rect) else { return nil }
                 return Self.removingGreenKey(from: cropped)
             }
         }
 
-        // Tight sprite bounds detected from the supplied atlas, then normalized to a shared
-        // 49x49 canvas with a bottom-center anchor. This keeps the crop independent of screen position.
-        idleFrames = normalizedFrames([
-            (9,22,28,39), (58,22,28,39), (108,22,28,39), (157,22,29,39)
+        // Pixel bounds are taken from connected sprite pixels in the uploaded atlas,
+        // not from assumed 49px-wide cells. Coordinates use the original 1226x2466 PNG.
+        idleFrames = frames([
+            (9,22,28,39)
         ])
-        walkFrames = normalizedFrames([
-            (14,92,28,40), (63,92,28,40), (112,92,28,40), (161,92,28,40),
-            (210,93,28,39), (259,92,28,40), (308,91,28,41), (357,93,28,39),
-            (406,93,28,39), (455,92,28,40)
+        walkFrames = frames([
+            (12,152,25,38), (61,153,24,37), (105,153,35,37),
+            (153,151,36,37), (203,151,33,37), (252,152,29,38),
+            (306,152,25,38), (354,153,26,37), (400,153,35,37)
         ])
-        runFrames = normalizedFrames([
-            (400,153,35,37), (448,151,37,37), (500,151,34,37), (550,152,31,38),
-            (600,152,25,41), (649,152,24,41), (693,152,35,40), (741,152,36,37)
+        runFrames = frames([
+            (448,151,37,37), (500,151,34,37), (550,152,31,38),
+            (600,152,25,41), (649,152,24,41), (693,152,35,40),
+            (741,152,36,37)
         ])
-        peeloutFrames = normalizedFrames([
+        peeloutFrames = frames([
             (6,221,34,36), (56,221,31,37), (108,222,28,36), (155,222,32,36)
         ])
-        jumpFrames = normalizedFrames([
-            (203,222,33,36), (252,221,32,37), (305,221,28,37), (354,222,28,36),
-            (400,222,31,36), (448,222,32,36), (499,223,31,35), (548,222,31,36),
-            (597,222,31,36), (648,222,29,36), (696,223,30,35), (744,222,31,36),
+        jumpFrames = frames([
+            (203,222,33,36), (252,221,32,37), (305,221,28,37),
+            (354,222,28,36), (400,222,31,36), (448,222,32,36),
+            (499,223,31,35), (548,222,31,36), (597,222,31,36),
+            (648,222,29,36), (696,223,30,35), (744,222,31,36),
             (793,222,31,36), (843,222,30,36)
         ])
-        // Preserve the existing in-game rolling crop exactly; only its screen position is independent.
-        rollFrames = rawFrames((4..<20).map { ($0 * 49, 264) })
+        crouchFrames = frames([
+            (993,96,24,36), (1045,100,24,32), (1093,101,28,31),
+            (1141,106,29,26), (1189,96,24,36)
+        ])
+        rollFrames = rawRollFrames()
     }
 
     var body: some View {
@@ -121,11 +145,13 @@ struct TestZoneView: View {
 
                 if let sprite = displayedSprite {
                     Image(uiImage: sprite)
-                        .resizable()
                         .interpolation(.none)
-                        .frame(width: isRolling ? 82 : 88, height: isRolling ? 82 : 88)
-                        .scaleEffect(x: horizontalSpeed < -0.15 ? -1 : 1, y: 1)
-                        .position(x: size.width * 0.42, y: groundY - (isRolling ? 19 : 22) - jumpHeight)
+                        .position(
+                            x: (size.width * 0.42).rounded(),
+                            y: (groundY - 2.5 - jumpHeight).rounded()
+                        )
+                        .transaction { $0.animation = nil }
+                        .scaleEffect(x: horizontalSpeed < -0.05 ? -1 : 1, y: 1)
                 } else {
                     Text("Sonic.png not found")
                         .foregroundColor(.white)
@@ -138,7 +164,7 @@ struct TestZoneView: View {
                             .font(.system(size: 13, weight: .heavy, design: .rounded))
                             .tracking(2)
                         Spacer()
-                        Text(String(format: "SPEED  %.1f", abs(horizontalSpeed)))
+                        Text(String(format: "SPEED  %.2f", abs(horizontalSpeed)))
                             .font(.system(size: 12, weight: .bold, design: .monospaced))
                     }
                     .foregroundColor(.white)
@@ -206,8 +232,9 @@ struct TestZoneView: View {
                 .onChanged { _ in
                     if !jumpPressed {
                         jumpPressed = true
-                        if jumpHeight <= 0 {
-                            verticalSpeed = 11
+                        if jumpHeight <= 0 && verticalSpeed <= 0 {
+                            rollJumpLocked = isRolling
+                            verticalSpeed = Physics.jumpForce
                         }
                     }
                 }
@@ -216,31 +243,51 @@ struct TestZoneView: View {
     }
 
     private func updateGame() {
-        let acceleration: CGFloat = isRolling ? 0.12 : 0.18
-        if abs(joystick.width) > 0.08 {
-            horizontalSpeed += joystick.width * acceleration
+        let airborne = jumpHeight > 0 || verticalSpeed > 0
+        let horizontalInput = abs(joystick.width) > 0.12 ? joystick.width : 0
+
+        if !airborne {
+            if isRolling {
+                if horizontalInput != 0 && horizontalInput * horizontalSpeed < 0 {
+                    horizontalSpeed = Self.moveToward(horizontalSpeed, 0, by: Physics.rollDeceleration)
+                } else {
+                    horizontalSpeed = Self.moveToward(horizontalSpeed, 0, by: Physics.rollFriction)
+                }
+                horizontalSpeed = max(-Physics.rollSpeedCap, min(Physics.rollSpeedCap, horizontalSpeed))
+                if abs(horizontalSpeed) < Physics.rollThreshold {
+                    horizontalSpeed = 0
+                }
+            } else if horizontalInput == 0 {
+                // Intentional control tweak: normal running stops immediately on neutral,
+                // rather than retaining the classic game's short friction coast.
+                horizontalSpeed = 0
+            } else if horizontalSpeed != 0 && horizontalInput * horizontalSpeed < 0 {
+                horizontalSpeed = Self.moveToward(horizontalSpeed, 0, by: Physics.groundDeceleration)
+            } else {
+                horizontalSpeed += horizontalInput * Physics.groundAcceleration
+                horizontalSpeed = max(-Physics.topSpeed, min(Physics.topSpeed, horizontalSpeed))
+            }
         } else {
-            horizontalSpeed *= 0.985
-        }
-        let topSpeed: CGFloat = isRolling ? 13.5 : 12.0
-        horizontalSpeed = max(-topSpeed, min(topSpeed, horizontalSpeed))
-
-        if isRolling && jumpHeight > 0 {
-            jumpHeight = 0
-            verticalSpeed = 0
-        }
-        worldPosition += horizontalSpeed
-
-        if jumpHeight > 0 || verticalSpeed > 0 {
+            if !rollJumpLocked && horizontalInput != 0 {
+                horizontalSpeed += horizontalInput * Physics.airAcceleration
+                horizontalSpeed = max(-Physics.topSpeed, min(Physics.topSpeed, horizontalSpeed))
+            }
+            if !jumpPressed && verticalSpeed > Physics.jumpReleaseCap {
+                verticalSpeed = Physics.jumpReleaseCap
+            }
             jumpHeight += verticalSpeed
-            verticalSpeed -= 0.48
+            verticalSpeed -= Physics.gravity
             if jumpHeight <= 0 {
                 jumpHeight = 0
                 verticalSpeed = 0
+                rollJumpLocked = false
+                horizontalSpeed = 0
             }
         }
 
-        let animationName = jumpHeight > 0 ? "jump" : (isRolling ? "roll" : (abs(horizontalSpeed) > 2.8 ? "run" : (abs(horizontalSpeed) > 0.2 ? "walk" : "idle")))
+        worldPosition += horizontalSpeed
+
+        let animationName = jumpHeight > 0 ? "jump" : (isRolling ? "roll" : (isCrouching ? "crouch" : (abs(horizontalSpeed) > 2.8 ? "run" : (abs(horizontalSpeed) > 0.15 ? "walk" : "idle"))))
         if animationName != previousAnimation {
             previousAnimation = animationName
             animationTick = 0
@@ -252,6 +299,32 @@ struct TestZoneView: View {
             frameClock = 0
             animationTick += 1
         }
+    }
+
+    private static func moveToward(_ value: CGFloat, _ target: CGFloat, by amount: CGFloat) -> CGFloat {
+        if value > target { return max(target, value - amount) }
+        return min(target, value + amount)
+    }
+
+    private static func pixelCanvas(for image: UIImage, sourceWidth: Int, sourceHeight: Int) -> UIImage? {
+        guard let source = image.cgImage,
+              let context = CGContext(
+                data: nil,
+                width: 49,
+                height: 49,
+                bitsPerComponent: 8,
+                bytesPerRow: 0,
+                space: CGColorSpaceCreateDeviceRGB(),
+                bitmapInfo: CGImageAlphaInfo.premultipliedLast.rawValue
+              ) else { return nil }
+        context.clear(CGRect(x: 0, y: 0, width: 49, height: 49))
+        context.interpolationQuality = .none
+        context.setShouldAntialias(false)
+        let x = (49 - sourceWidth) / 2
+        let y = 49 - sourceHeight
+        context.draw(source, in: CGRect(x: x, y: y, width: sourceWidth, height: sourceHeight))
+        guard let result = context.makeImage() else { return nil }
+        return UIImage(cgImage: result, scale: 1, orientation: .up)
     }
 
     private static func removingGreenKey(from image: CGImage) -> UIImage {
@@ -268,18 +341,19 @@ struct TestZoneView: View {
             space: CGColorSpaceCreateDeviceRGB(),
             bitmapInfo: CGImageAlphaInfo.premultipliedLast.rawValue | CGBitmapInfo.byteOrder32Big.rawValue
         ) else {
-            return UIImage(cgImage: image)
+            return UIImage(cgImage: image, scale: 1, orientation: .up)
         }
+        context.interpolationQuality = .none
         context.draw(image, in: CGRect(x: 0, y: 0, width: width, height: height))
         for offset in stride(from: 0, to: pixels.count, by: 4) {
             let red = Int(pixels[offset])
             let green = Int(pixels[offset + 1])
             let blue = Int(pixels[offset + 2])
             if green > 65 && green > red * 13 / 10 && green > blue * 12 / 10 {
-                pixels[offset + 3] = 0
                 pixels[offset] = 0
                 pixels[offset + 1] = 0
                 pixels[offset + 2] = 0
+                pixels[offset + 3] = 0
             }
         }
         guard let keyed = CGContext(
@@ -291,8 +365,8 @@ struct TestZoneView: View {
             space: CGColorSpaceCreateDeviceRGB(),
             bitmapInfo: CGImageAlphaInfo.premultipliedLast.rawValue | CGBitmapInfo.byteOrder32Big.rawValue
         )?.makeImage() else {
-            return UIImage(cgImage: image)
+            return UIImage(cgImage: image, scale: 1, orientation: .up)
         }
-        return UIImage(cgImage: keyed)
+        return UIImage(cgImage: keyed, scale: 1, orientation: .up)
     }
 }

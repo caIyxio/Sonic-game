@@ -1,5 +1,5 @@
 <?xml version="1.0" encoding="UTF-8"?>
-<classiAtlas version="1.4" name="Sonic">
+<classiAtlas version="1.5" name="Sonic">
   <image source="../images/Sonic.png" width="1226" height="2466" />
   <transparency mode="colorKey">
     <color value="#008A00" />
@@ -9,27 +9,22 @@
   </transparency>
   <frames coordinateSpace="pixels" origin="top-left">
     <frame id="idle_01" x="9" y="22" width="28" height="39" canvas="49x49" anchor="bottom-center" />
-    <frame id="idle_02" x="58" y="22" width="28" height="39" canvas="49x49" anchor="bottom-center" />
-    <frame id="idle_03" x="108" y="22" width="28" height="39" canvas="49x49" anchor="bottom-center" />
-    <frame id="idle_04" x="157" y="22" width="29" height="39" canvas="49x49" anchor="bottom-center" />
-    <frame id="walk_01" x="14" y="92" width="28" height="40" canvas="49x49" anchor="bottom-center" />
-    <frame id="walk_02" x="63" y="92" width="28" height="40" canvas="49x49" anchor="bottom-center" />
-    <frame id="walk_03" x="112" y="92" width="28" height="40" canvas="49x49" anchor="bottom-center" />
-    <frame id="walk_04" x="161" y="92" width="28" height="40" canvas="49x49" anchor="bottom-center" />
-    <frame id="walk_05" x="210" y="93" width="28" height="39" canvas="49x49" anchor="bottom-center" />
-    <frame id="walk_06" x="259" y="92" width="28" height="40" canvas="49x49" anchor="bottom-center" />
-    <frame id="walk_07" x="308" y="91" width="28" height="41" canvas="49x49" anchor="bottom-center" />
-    <frame id="walk_08" x="357" y="93" width="28" height="39" canvas="49x49" anchor="bottom-center" />
-    <frame id="walk_09" x="406" y="93" width="28" height="39" canvas="49x49" anchor="bottom-center" />
-    <frame id="walk_10" x="455" y="92" width="28" height="40" canvas="49x49" anchor="bottom-center" />
-    <frame id="run_01" x="400" y="153" width="35" height="37" canvas="49x49" anchor="bottom-center" />
-    <frame id="run_02" x="448" y="151" width="37" height="37" canvas="49x49" anchor="bottom-center" />
-    <frame id="run_03" x="500" y="151" width="34" height="37" canvas="49x49" anchor="bottom-center" />
-    <frame id="run_04" x="550" y="152" width="31" height="38" canvas="49x49" anchor="bottom-center" />
-    <frame id="run_05" x="600" y="152" width="25" height="41" canvas="49x49" anchor="bottom-center" />
-    <frame id="run_06" x="649" y="152" width="24" height="41" canvas="49x49" anchor="bottom-center" />
-    <frame id="run_07" x="693" y="152" width="35" height="40" canvas="49x49" anchor="bottom-center" />
-    <frame id="run_08" x="741" y="152" width="36" height="37" canvas="49x49" anchor="bottom-center" />
+    <frame id="walk_01" x="12" y="152" width="25" height="38" canvas="49x49" anchor="bottom-center" />
+    <frame id="walk_02" x="61" y="153" width="24" height="37" canvas="49x49" anchor="bottom-center" />
+    <frame id="walk_03" x="105" y="153" width="35" height="37" canvas="49x49" anchor="bottom-center" />
+    <frame id="walk_04" x="153" y="151" width="36" height="37" canvas="49x49" anchor="bottom-center" />
+    <frame id="walk_05" x="203" y="151" width="33" height="37" canvas="49x49" anchor="bottom-center" />
+    <frame id="walk_06" x="252" y="152" width="29" height="38" canvas="49x49" anchor="bottom-center" />
+    <frame id="walk_07" x="306" y="152" width="25" height="38" canvas="49x49" anchor="bottom-center" />
+    <frame id="walk_08" x="354" y="153" width="26" height="37" canvas="49x49" anchor="bottom-center" />
+    <frame id="walk_09" x="400" y="153" width="35" height="37" canvas="49x49" anchor="bottom-center" />
+    <frame id="run_01" x="448" y="151" width="37" height="37" canvas="49x49" anchor="bottom-center" />
+    <frame id="run_02" x="500" y="151" width="34" height="37" canvas="49x49" anchor="bottom-center" />
+    <frame id="run_03" x="550" y="152" width="31" height="38" canvas="49x49" anchor="bottom-center" />
+    <frame id="run_04" x="600" y="152" width="25" height="41" canvas="49x49" anchor="bottom-center" />
+    <frame id="run_05" x="649" y="152" width="24" height="41" canvas="49x49" anchor="bottom-center" />
+    <frame id="run_06" x="693" y="152" width="35" height="40" canvas="49x49" anchor="bottom-center" />
+    <frame id="run_07" x="741" y="152" width="36" height="37" canvas="49x49" anchor="bottom-center" />
     <frame id="peelout_01" x="6" y="221" width="34" height="36" canvas="49x49" anchor="bottom-center" />
     <frame id="peelout_02" x="56" y="221" width="31" height="37" canvas="49x49" anchor="bottom-center" />
     <frame id="peelout_03" x="108" y="222" width="28" height="36" canvas="49x49" anchor="bottom-center" />
@@ -48,29 +43,31 @@
     <frame id="jump_12" x="744" y="222" width="31" height="36" canvas="49x49" anchor="bottom-center" />
     <frame id="jump_13" x="793" y="222" width="31" height="36" canvas="49x49" anchor="bottom-center" />
     <frame id="jump_14" x="843" y="222" width="30" height="36" canvas="49x49" anchor="bottom-center" />
-    <frame id="roll_01" x="196" y="264" width="49" height="49" canvas="49x49" anchor="existing-atlas-cell" />
-    <frame id="roll_02" x="245" y="264" width="49" height="49" canvas="49x49" anchor="existing-atlas-cell" />
-    <frame id="roll_03" x="294" y="264" width="49" height="49" canvas="49x49" anchor="existing-atlas-cell" />
-    <frame id="roll_04" x="343" y="264" width="49" height="49" canvas="49x49" anchor="existing-atlas-cell" />
-    <frame id="roll_05" x="392" y="264" width="49" height="49" canvas="49x49" anchor="existing-atlas-cell" />
-    <frame id="roll_06" x="441" y="264" width="49" height="49" canvas="49x49" anchor="existing-atlas-cell" />
-    <frame id="roll_07" x="490" y="264" width="49" height="49" canvas="49x49" anchor="existing-atlas-cell" />
-    <frame id="roll_08" x="539" y="264" width="49" height="49" canvas="49x49" anchor="existing-atlas-cell" />
-    <frame id="roll_09" x="588" y="264" width="49" height="49" canvas="49x49" anchor="existing-atlas-cell" />
-    <frame id="roll_10" x="637" y="264" width="49" height="49" canvas="49x49" anchor="existing-atlas-cell" />
-    <frame id="roll_11" x="686" y="264" width="49" height="49" canvas="49x49" anchor="existing-atlas-cell" />
-    <frame id="roll_12" x="735" y="264" width="49" height="49" canvas="49x49" anchor="existing-atlas-cell" />
-    <frame id="roll_13" x="784" y="264" width="49" height="49" canvas="49x49" anchor="existing-atlas-cell" />
-    <frame id="roll_14" x="833" y="264" width="49" height="49" canvas="49x49" anchor="existing-atlas-cell" />
-    <frame id="roll_15" x="882" y="264" width="49" height="49" canvas="49x49" anchor="existing-atlas-cell" />
-    <frame id="roll_16" x="931" y="264" width="49" height="49" canvas="49x49" anchor="existing-atlas-cell" />
+    <frame id="crouch_01" x="993" y="96" width="24" height="36" canvas="49x49" anchor="bottom-center" />
+    <frame id="crouch_02" x="1045" y="100" width="24" height="32" canvas="49x49" anchor="bottom-center" />
+    <frame id="crouch_03" x="1093" y="101" width="28" height="31" canvas="49x49" anchor="bottom-center" />
+    <frame id="crouch_04" x="1141" y="106" width="29" height="26" canvas="49x49" anchor="bottom-center" />
+    <frame id="crouch_05" x="1189" y="96" width="24" height="36" canvas="49x49" anchor="bottom-center" />
+    <frame id="roll_01" x="196" y="264" width="49" height="49" canvas="49x49" anchor="existing-approved-cell" />
+    <frame id="roll_02" x="245" y="264" width="49" height="49" canvas="49x49" anchor="existing-approved-cell" />
+    <frame id="roll_03" x="294" y="264" width="49" height="49" canvas="49x49" anchor="existing-approved-cell" />
+    <frame id="roll_04" x="343" y="264" width="49" height="49" canvas="49x49" anchor="existing-approved-cell" />
+    <frame id="roll_05" x="392" y="264" width="49" height="49" canvas="49x49" anchor="existing-approved-cell" />
+    <frame id="roll_06" x="441" y="264" width="49" height="49" canvas="49x49" anchor="existing-approved-cell" />
+    <frame id="roll_07" x="490" y="264" width="49" height="49" canvas="49x49" anchor="existing-approved-cell" />
+    <frame id="roll_08" x="539" y="264" width="49" height="49" canvas="49x49" anchor="existing-approved-cell" />
+    <frame id="roll_09" x="588" y="264" width="49" height="49" canvas="49x49" anchor="existing-approved-cell" />
+    <frame id="roll_10" x="637" y="264" width="49" height="49" canvas="49x49" anchor="existing-approved-cell" />
+    <frame id="roll_11" x="686" y="264" width="49" height="49" canvas="49x49" anchor="existing-approved-cell" />
+    <frame id="roll_12" x="735" y="264" width="49" height="49" canvas="49x49" anchor="existing-approved-cell" />
+    <frame id="roll_13" x="784" y="264" width="49" height="49" canvas="49x49" anchor="existing-approved-cell" />
+    <frame id="roll_14" x="833" y="264" width="49" height="49" canvas="49x49" anchor="existing-approved-cell" />
+    <frame id="roll_15" x="882" y="264" width="49" height="49" canvas="49x49" anchor="existing-approved-cell" />
+    <frame id="roll_16" x="931" y="264" width="49" height="49" canvas="49x49" anchor="existing-approved-cell" />
   </frames>
   <animations>
-    <animation name="idle" fps="5" loop="true">
+    <animation name="idle" fps="1" loop="true">
       <frame ref="idle_01" />
-      <frame ref="idle_02" />
-      <frame ref="idle_03" />
-      <frame ref="idle_04" />
     </animation>
     <animation name="walk" fps="12" loop="true">
       <frame ref="walk_01" />
@@ -82,7 +79,6 @@
       <frame ref="walk_07" />
       <frame ref="walk_08" />
       <frame ref="walk_09" />
-      <frame ref="walk_10" />
     </animation>
     <animation name="run" fps="16" loop="true">
       <frame ref="run_01" />
@@ -92,15 +88,14 @@
       <frame ref="run_05" />
       <frame ref="run_06" />
       <frame ref="run_07" />
-      <frame ref="run_08" />
     </animation>
-    <animation name="peelout" fps="20" loop="false">
+    <animation name="peelout" fps="18" loop="false">
       <frame ref="peelout_01" />
       <frame ref="peelout_02" />
       <frame ref="peelout_03" />
       <frame ref="peelout_04" />
     </animation>
-    <animation name="jump" fps="12" loop="false">
+    <animation name="jump" fps="12" loop="true">
       <frame ref="jump_01" />
       <frame ref="jump_02" />
       <frame ref="jump_03" />
@@ -115,6 +110,13 @@
       <frame ref="jump_12" />
       <frame ref="jump_13" />
       <frame ref="jump_14" />
+    </animation>
+    <animation name="crouch" fps="7" loop="true">
+      <frame ref="crouch_01" />
+      <frame ref="crouch_02" />
+      <frame ref="crouch_03" />
+      <frame ref="crouch_04" />
+      <frame ref="crouch_05" />
     </animation>
     <animation name="roll" fps="18" loop="true">
       <frame ref="roll_01" />
