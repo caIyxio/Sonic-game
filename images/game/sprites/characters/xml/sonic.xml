@@ -77,6 +77,12 @@
     <frame id="roll_14" x="833" y="264" width="49" height="49" canvas="49x49" anchor="bottom-center" />
     <frame id="roll_15" x="882" y="264" width="49" height="49" canvas="49x49" anchor="bottom-center" />
     <frame id="roll_16" x="931" y="264" width="49" height="49" canvas="49x49" anchor="bottom-center" />
+    <frame id="dash_01" x="882" y="220" width="49" height="45" canvas="49x49" anchor="bottom-center" />
+    <frame id="dash_02" x="931" y="220" width="49" height="45" canvas="49x49" anchor="bottom-center" />
+    <frame id="dash_03" x="980" y="220" width="49" height="45" canvas="49x49" anchor="bottom-center" />
+    <frame id="dash_04" x="1029" y="220" width="49" height="45" canvas="49x49" anchor="bottom-center" />
+    <frame id="dash_05" x="1078" y="220" width="49" height="45" canvas="49x49" anchor="bottom-center" />
+    <frame id="dash_06" x="1127" y="220" width="49" height="45" canvas="49x49" anchor="bottom-center" />
   </frames>
   <animations>
     <animation name="idle" fps="8" loop="true">
@@ -162,6 +168,14 @@
       <frame ref="roll_14" />
       <frame ref="roll_15" />
       <frame ref="roll_16" />
+    </animation>
+    <animation name="dash" fps="18" loop="true">
+      <frame ref="dash_01" />
+      <frame ref="dash_02" />
+      <frame ref="dash_03" />
+      <frame ref="dash_04" />
+      <frame ref="dash_05" />
+      <frame ref="dash_06" />
     </animation>
   </animations>
 </classiAtlas>

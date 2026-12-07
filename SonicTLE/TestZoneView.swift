@@ -34,6 +34,7 @@ struct TestZoneView: View {
     private let idleFrames: [UIImage]
     private let walkFrames: [UIImage]
     private let runFrames: [UIImage]
+    private let dashFrames: [UIImage]
     private let peeloutFrames: [UIImage]
     private let jumpFrames: [UIImage]
     private let crouchFrames: [UIImage]
@@ -47,6 +48,7 @@ struct TestZoneView: View {
         if jumpHeight > 0 { return jumpFrames }
         if isRolling { return rollFrames }
         if isCrouching { return crouchFrames }
+        if abs(horizontalSpeed) > 5.2 { return dashFrames }
         if abs(horizontalSpeed) > 2.8 { return runFrames }
         if abs(horizontalSpeed) > 0.15 { return walkFrames }
         return idleFrames
@@ -56,6 +58,7 @@ struct TestZoneView: View {
         if jumpHeight > 0 { return 12 }
         if isRolling { return 18 }
         if isCrouching { return 7 }
+        if abs(horizontalSpeed) > 5.2 { return 18 }
         if abs(horizontalSpeed) > 2.8 { return 16 }
         if abs(horizontalSpeed) > 0.15 { return 12 }
         return 1
@@ -91,6 +94,8 @@ struct TestZoneView: View {
         walkFrames = cellFrames(rowY: 85, columns: Array(0..<12))
         // The actual Run strip begins at column 10 of the row labelled Run.
         runFrames = cellFrames(rowY: 220, columns: Array(10..<18))
+        // Dash is the actual top-speed strip, separate from normal Run and Peelout.
+        dashFrames = cellFrames(rowY: 220, columns: Array(18..<24))
         // Peelout is its own four-frame strip, separate from the Run and Dash rows.
         peeloutFrames = cellFrames(rowY: 280, columns: Array(0..<4), height: 40)
         // The Jump strip alternates spin-effect orbs and curled Sonic poses.
@@ -278,7 +283,7 @@ struct TestZoneView: View {
 
         worldPosition += horizontalSpeed
 
-        let animationName = jumpHeight > 0 ? "jump" : (isRolling ? "roll" : (isCrouching ? "crouch" : (abs(horizontalSpeed) > 2.8 ? "run" : (abs(horizontalSpeed) > 0.15 ? "walk" : "idle"))))
+        let animationName = jumpHeight > 0 ? "jump" : (isRolling ? "roll" : (isCrouching ? "crouch" : (abs(horizontalSpeed) > 5.2 ? "dash" : (abs(horizontalSpeed) > 2.8 ? "run" : (abs(horizontalSpeed) > 0.15 ? "walk" : "idle")))))
         if animationName != previousAnimation {
             previousAnimation = animationName
             animationTick = 0
