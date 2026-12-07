@@ -5,6 +5,8 @@ struct LaunchSequenceView: View {
     @State private var logoOpacity: CGFloat = 0
     @State private var backgroundOpacity: CGFloat = 0
     @State private var tintStrength: CGFloat = 0
+    @State private var teamCodexOpacity: CGFloat = 0
+    @State private var whiteBackgroundOpacity: CGFloat = 0
     @State private var segaPlayer: AVAudioPlayer?
     @State private var titlePlayer: AVAudioPlayer?
 
@@ -12,6 +14,13 @@ struct LaunchSequenceView: View {
 
     private var segaImage: UIImage? {
         guard let url = Bundle.main.url(forResource: "Sega", withExtension: "png") else {
+            return nil
+        }
+        return UIImage(contentsOfFile: url.path)
+    }
+
+    private var teamCodexImage: UIImage? {
+        guard let url = Bundle.main.url(forResource: "TeamCodexIntro", withExtension: "PNG") else {
             return nil
         }
         return UIImage(contentsOfFile: url.path)
@@ -47,6 +56,17 @@ struct LaunchSequenceView: View {
                     }
                     .opacity(logoOpacity)
                 }
+
+                Color.white
+                    .opacity(whiteBackgroundOpacity)
+
+                if let teamCodexImage {
+                    Image(uiImage: teamCodexImage)
+                        .resizable()
+                        .scaledToFit()
+                        .frame(width: geometry.size.width * 0.5)
+                        .opacity(teamCodexOpacity)
+                }
             }
             .frame(width: geometry.size.width, height: geometry.size.height)
             .ignoresSafeArea()
@@ -77,7 +97,7 @@ struct LaunchSequenceView: View {
     private func playSegaSound() {
         guard let url = Bundle.main.url(forResource: "sega", withExtension: "mp3"),
               let player = try? AVAudioPlayer(contentsOf: url) else {
-            fadeToBlackAndPlayTitle()
+            fadeOutSegaAndShowTeamCodex()
             return
         }
 
@@ -86,11 +106,11 @@ struct LaunchSequenceView: View {
         player.play()
 
         DispatchQueue.main.asyncAfter(deadline: .now() + player.duration + 2.0) {
-            fadeToBlackAndPlayTitle()
+            fadeOutSegaAndShowTeamCodex()
         }
     }
 
-    private func fadeToBlackAndPlayTitle() {
+    private func fadeOutSegaAndShowTeamCodex() {
         let levels: [CGFloat] = [0.8, 0.6, 0.4, 0.2, 0.0]
 
         for (index, level) in levels.enumerated() {
@@ -98,6 +118,38 @@ struct LaunchSequenceView: View {
                 backgroundOpacity = level
                 logoOpacity = level
                 tintStrength = level
+
+                if index == levels.count - 1 {
+                    beginTeamCodexIntro()
+                }
+            }
+        }
+    }
+
+    private func beginTeamCodexIntro() {
+        let levels: [CGFloat] = [0.2, 0.4, 0.6, 0.8, 1.0]
+
+        for (index, level) in levels.enumerated() {
+            DispatchQueue.main.asyncAfter(deadline: .now() + Double(index + 1) * 0.06) {
+                whiteBackgroundOpacity = level
+                teamCodexOpacity = level
+
+                if index == levels.count - 1 {
+                    DispatchQueue.main.asyncAfter(deadline: .now() + 2.0) {
+                        fadeOutTeamCodexAndPlayTitle()
+                    }
+                }
+            }
+        }
+    }
+
+    private func fadeOutTeamCodexAndPlayTitle() {
+        let levels: [CGFloat] = [0.8, 0.6, 0.4, 0.2, 0.0]
+
+        for (index, level) in levels.enumerated() {
+            DispatchQueue.main.asyncAfter(deadline: .now() + Double(index + 1) * 0.1) {
+                whiteBackgroundOpacity = level
+                teamCodexOpacity = level
             }
         }
 
