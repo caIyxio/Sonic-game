@@ -2,8 +2,8 @@ import SwiftUI
 import AVFoundation
 
 struct LaunchSequenceView: View {
-    @State private var logoVisible = false
-    @State private var backgroundVisible = false
+    @State private var logoOpacity: CGFloat = 0
+    @State private var backgroundOpacity: CGFloat = 0
     @State private var tintStrength: CGFloat = 0
     @State private var segaPlayer: AVAudioPlayer?
     @State private var titlePlayer: AVAudioPlayer?
@@ -21,20 +21,19 @@ struct LaunchSequenceView: View {
         GeometryReader { geometry in
             ZStack {
                 Color.black
-                genesisBlue.opacity(backgroundVisible ? 1 : 0)
+                genesisBlue.opacity(backgroundOpacity)
 
                 if let segaImage {
                     Image(uiImage: segaImage)
                         .resizable()
                         .scaledToFit()
                         .frame(width: geometry.size.width * 0.25)
-                        // Red and green return after blue during the palette fade.
                         .colorMultiply(Color(
                             red: tintStrength,
                             green: tintStrength,
                             blue: 1
                         ))
-                        .opacity(logoVisible ? 1 : 0)
+                        .opacity(logoOpacity)
                 }
             }
             .frame(width: geometry.size.width, height: geometry.size.height)
@@ -47,8 +46,8 @@ struct LaunchSequenceView: View {
 
     private func beginLaunchSequence() {
         DispatchQueue.main.asyncAfter(deadline: .now() + 3.0) {
-            backgroundVisible = true
-            logoVisible = true
+            backgroundOpacity = 1
+            logoOpacity = 1
             tintStrength = 0
 
             withAnimation(.easeInOut(duration: 0.3)) {
@@ -78,11 +77,15 @@ struct LaunchSequenceView: View {
     }
 
     private func fadeToBlackAndPlayTitle() {
-        // Keep the Genesis-style blue-channel fade while the whole screen fades to black.
-        withAnimation(.easeInOut(duration: 0.8)) {
-            tintStrength = 0
-            logoVisible = false
-            backgroundVisible = false
+        // A stepped palette fade gives the transition a more authentic 16-bit feel.
+        let levels: [CGFloat] = [0.8, 0.6, 0.4, 0.2, 0.0]
+
+        for (index, level) in levels.enumerated() {
+            DispatchQueue.main.asyncAfter(deadline: .now() + Double(index + 1) * 0.16) {
+                backgroundOpacity = level
+                logoOpacity = level
+                tintStrength = level
+            }
         }
 
         DispatchQueue.main.asyncAfter(deadline: .now() + 1.8) {
