@@ -1,5 +1,5 @@
 <?xml version="1.0" encoding="UTF-8"?>
-<classiAtlas version="1.1" name="Sonic">
+<classiAtlas version="1.2" name="Sonic">
   <image source="../images/Sonic.png" width="1226" height="2466" />
   <transparency mode="colorKey">
     <color value="#008A00" />
@@ -8,47 +8,67 @@
     <color value="#006F00" />
   </transparency>
   <frames coordinateSpace="pixels" origin="top-left">
-    <frame id="idle_01" x="0" y="13" width="49" height="49" />
-    <frame id="walk_01" x="0" y="141" width="49" height="49" />
-    <frame id="walk_02" x="49" y="141" width="49" height="49" />
-    <frame id="walk_03" x="98" y="141" width="49" height="49" />
-    <frame id="walk_04" x="147" y="141" width="49" height="49" />
-    <frame id="walk_05" x="196" y="141" width="49" height="49" />
-    <frame id="walk_06" x="245" y="141" width="49" height="49" />
-    <frame id="walk_07" x="294" y="141" width="49" height="49" />
-    <frame id="walk_08" x="343" y="141" width="49" height="49" />
-    <frame id="walk_09" x="392" y="141" width="49" height="49" />
-    <frame id="walk_10" x="441" y="141" width="49" height="49" />
-    <frame id="walk_11" x="490" y="141" width="49" height="49" />
-    <frame id="walk_12" x="539" y="141" width="49" height="49" />
-    <frame id="run_01" x="490" y="209" width="49" height="49" />
-    <frame id="run_02" x="539" y="209" width="49" height="49" />
-    <frame id="run_03" x="588" y="209" width="49" height="49" />
-    <frame id="run_04" x="637" y="209" width="49" height="49" />
-    <frame id="run_05" x="686" y="209" width="49" height="49" />
-    <frame id="run_06" x="735" y="209" width="49" height="49" />
-    <frame id="run_07" x="784" y="209" width="49" height="49" />
-    <frame id="run_08" x="833" y="209" width="49" height="49" />
-    <frame id="run_09" x="882" y="209" width="49" height="49" />
-    <frame id="run_10" x="931" y="209" width="49" height="49" />
-    <frame id="jump_01" x="196" y="269" width="49" height="49" />
-    <frame id="jump_02" x="245" y="269" width="49" height="49" />
-    <frame id="jump_03" x="294" y="269" width="49" height="49" />
-    <frame id="jump_04" x="343" y="269" width="49" height="49" />
-    <frame id="jump_05" x="392" y="269" width="49" height="49" />
-    <frame id="jump_06" x="441" y="269" width="49" height="49" />
-    <frame id="jump_07" x="490" y="269" width="49" height="49" />
-    <frame id="jump_08" x="539" y="269" width="49" height="49" />
-    <frame id="jump_09" x="588" y="269" width="49" height="49" />
-    <frame id="jump_10" x="637" y="269" width="49" height="49" />
-    <frame id="jump_11" x="686" y="269" width="49" height="49" />
-    <frame id="jump_12" x="735" y="269" width="49" height="49" />
-    <frame id="jump_13" x="784" y="269" width="49" height="49" />
-    <frame id="jump_14" x="833" y="269" width="49" height="49" />
+    <frame id="idle_01" x="0" y="24" width="49" height="49" />
+    <frame id="idle_02" x="49" y="24" width="49" height="49" />
+    <frame id="idle_03" x="98" y="24" width="49" height="49" />
+    <frame id="idle_04" x="147" y="24" width="49" height="49" />
+    <frame id="walk_01" x="0" y="91" width="49" height="49" />
+    <frame id="walk_02" x="49" y="91" width="49" height="49" />
+    <frame id="walk_03" x="98" y="91" width="49" height="49" />
+    <frame id="walk_04" x="147" y="91" width="49" height="49" />
+    <frame id="walk_05" x="196" y="91" width="49" height="49" />
+    <frame id="walk_06" x="245" y="91" width="49" height="49" />
+    <frame id="walk_07" x="294" y="91" width="49" height="49" />
+    <frame id="walk_08" x="343" y="91" width="49" height="49" />
+    <frame id="walk_09" x="392" y="91" width="49" height="49" />
+    <frame id="walk_10" x="441" y="91" width="49" height="49" />
+    <frame id="run_01" x="490" y="141" width="49" height="49" />
+    <frame id="run_02" x="539" y="141" width="49" height="49" />
+    <frame id="run_03" x="588" y="141" width="49" height="49" />
+    <frame id="run_04" x="637" y="141" width="49" height="49" />
+    <frame id="run_05" x="686" y="141" width="49" height="49" />
+    <frame id="run_06" x="735" y="141" width="49" height="49" />
+    <frame id="run_07" x="784" y="141" width="49" height="49" />
+    <frame id="run_08" x="833" y="141" width="49" height="49" />
+    <frame id="peelout_01" x="0" y="239" width="49" height="49" />
+    <frame id="peelout_02" x="49" y="239" width="49" height="49" />
+    <frame id="peelout_03" x="98" y="239" width="49" height="49" />
+    <frame id="peelout_04" x="147" y="239" width="49" height="49" />
+    <frame id="jump_01" x="245" y="239" width="49" height="49" />
+    <frame id="jump_02" x="294" y="239" width="49" height="49" />
+    <frame id="jump_03" x="343" y="239" width="49" height="49" />
+    <frame id="jump_04" x="392" y="239" width="49" height="49" />
+    <frame id="jump_05" x="441" y="239" width="49" height="49" />
+    <frame id="jump_06" x="490" y="239" width="49" height="49" />
+    <frame id="jump_07" x="539" y="239" width="49" height="49" />
+    <frame id="jump_08" x="588" y="239" width="49" height="49" />
+    <frame id="jump_09" x="637" y="239" width="49" height="49" />
+    <frame id="jump_10" x="686" y="239" width="49" height="49" />
+    <frame id="jump_11" x="735" y="239" width="49" height="49" />
+    <frame id="jump_12" x="784" y="239" width="49" height="49" />
+    <frame id="roll_01" x="0" y="408" width="49" height="49" />
+    <frame id="roll_02" x="49" y="408" width="49" height="49" />
+    <frame id="roll_03" x="98" y="408" width="49" height="49" />
+    <frame id="roll_04" x="147" y="408" width="49" height="49" />
+    <frame id="roll_05" x="196" y="408" width="49" height="49" />
+    <frame id="roll_06" x="245" y="408" width="49" height="49" />
+    <frame id="roll_07" x="294" y="408" width="49" height="49" />
+    <frame id="roll_08" x="343" y="408" width="49" height="49" />
+    <frame id="roll_09" x="392" y="408" width="49" height="49" />
+    <frame id="roll_10" x="441" y="408" width="49" height="49" />
+    <frame id="roll_11" x="490" y="408" width="49" height="49" />
+    <frame id="roll_12" x="539" y="408" width="49" height="49" />
+    <frame id="roll_13" x="588" y="408" width="49" height="49" />
+    <frame id="roll_14" x="637" y="408" width="49" height="49" />
+    <frame id="roll_15" x="686" y="408" width="49" height="49" />
+    <frame id="roll_16" x="735" y="408" width="49" height="49" />
   </frames>
   <animations>
-    <animation name="idle" fps="1" loop="true">
+    <animation name="idle" fps="5" loop="true">
       <frame ref="idle_01" />
+      <frame ref="idle_02" />
+      <frame ref="idle_03" />
+      <frame ref="idle_04" />
     </animation>
     <animation name="walk" fps="12" loop="true">
       <frame ref="walk_01" />
@@ -61,8 +81,6 @@
       <frame ref="walk_08" />
       <frame ref="walk_09" />
       <frame ref="walk_10" />
-      <frame ref="walk_11" />
-      <frame ref="walk_12" />
     </animation>
     <animation name="run" fps="16" loop="true">
       <frame ref="run_01" />
@@ -73,8 +91,12 @@
       <frame ref="run_06" />
       <frame ref="run_07" />
       <frame ref="run_08" />
-      <frame ref="run_09" />
-      <frame ref="run_10" />
+    </animation>
+    <animation name="peelout" fps="20" loop="true">
+      <frame ref="peelout_01" />
+      <frame ref="peelout_02" />
+      <frame ref="peelout_03" />
+      <frame ref="peelout_04" />
     </animation>
     <animation name="jump" fps="12" loop="false">
       <frame ref="jump_01" />
@@ -89,8 +111,24 @@
       <frame ref="jump_10" />
       <frame ref="jump_11" />
       <frame ref="jump_12" />
-      <frame ref="jump_13" />
-      <frame ref="jump_14" />
+    </animation>
+    <animation name="roll" fps="18" loop="true">
+      <frame ref="roll_01" />
+      <frame ref="roll_02" />
+      <frame ref="roll_03" />
+      <frame ref="roll_04" />
+      <frame ref="roll_05" />
+      <frame ref="roll_06" />
+      <frame ref="roll_07" />
+      <frame ref="roll_08" />
+      <frame ref="roll_09" />
+      <frame ref="roll_10" />
+      <frame ref="roll_11" />
+      <frame ref="roll_12" />
+      <frame ref="roll_13" />
+      <frame ref="roll_14" />
+      <frame ref="roll_15" />
+      <frame ref="roll_16" />
     </animation>
   </animations>
 </classiAtlas>
